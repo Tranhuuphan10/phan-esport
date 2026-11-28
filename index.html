@@ -348,18 +348,70 @@ async function openAdminPanel(){
   if(!user){openModal('login');return;}
   await refreshAdminStatus();
   if(!isAdmin){toast('Tài khoản này chưa được cấp quyền quản trị.');return;}
-  if(!byId('modalTitle')||!byId('modalDesc')||!byId('modalBody')){toast('Thiếu khung quản trị trong trang.');return;}
-  byId('modalTitle').textContent='Quản trị ví khách hàng';
-  byId('modalDesc').textContent='Chỉ admin đã được cấp quyền mới điều chỉnh được số dư.';
-  byId('modalBody').innerHTML=`
-    <div class="panelbox"><b>Điều chỉnh số dư</b><p class="notice">Nhập email khách hàng. Số tiền dương để cộng, số âm để trừ. Mỗi lần điều chỉnh đều được ghi lịch sử.</p>
-    <form onsubmit="adminAdjustWallet(event)">
-      <div class="formrow"><label>Email khách hàng</label><input name="email" type="email" required placeholder="khach@example.com"></div>
-      <div class="formrow"><label>Số tiền điều chỉnh (VND)</label><input name="amount" type="number" step="1" required placeholder="100000 hoặc -50000"></div>
-      <div class="formrow"><label>Lý do điều chỉnh</label><input name="note" maxlength="160" required placeholder="Ví dụ: hỗ trợ khách hàng"></div>
-      <div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Đóng</button><button class="btn">Xác nhận điều chỉnh</button></div>
-    </form></div>
-    <div class="notice">Không dùng chức năng này để đánh dấu giao dịch ngân hàng đã nạp. Tiền nạp thực tế cần được xác minh qua SePay.</div>`;
+  const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');
+  if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu khung quản trị trong trang. Hãy tải lại website.');return;}
+  titleEl.textContent='Trung tâm quản trị PHAN ESPORT';
+  descEl.textContent='Xem khách hàng, kiểm tra số dư và cộng/trừ tiền có ghi nhật ký.';
+  bodyEl.innerHTML=`
+    <div class="panelbox"><b>Danh sách khách hàng</b>
+      <p class="notice">Hiển thị danh sách tài khoản khách hàng. Dùng ô tìm kiếm để tra cứu theo email hoặc tên.</p>
+      <form id="adminSearchForm" class="action-row" onsubmit="searchAdminCustomers(event)">
+        <input id="adminCustomerSearch" type="search" placeholder="Tìm email hoặc tên khách hàng" style="flex:1;min-width:190px">
+        <button class="btn secondary" type="submit">Tìm kiếm</button>
+        <button class="btn ghost" type="button" onclick="loadAdminCustomers('')">Tải tất cả</button>
+      </form>
+      <div id="adminCustomerSummary" class="notice" style="margin:10px 0">Đang tải danh sách...</div>
+      <div id="adminCustomerList"></div>
+    </div>
+    <div class="panelbox"><b>Cộng tiền / trừ tiền thủ công</b>
+      <p class="notice">Chỉ admin dùng được. Số dương để cộng tiền khuyến mãi/hỗ trợ; số âm để trừ. Mỗi lần điều chỉnh đều ghi nhật ký và không được tính là tiền nạp SePay.</p>
+      <form id="adminAdjustForm" onsubmit="adminAdjustWallet(event)">
+        <div class="formrow"><label>Email khách hàng</label><input id="adminAdjustEmail" name="email" type="email" required placeholder="Chọn khách ở danh sách hoặc nhập email"></div>
+        <div class="formrow"><label>Số tiền điều chỉnh (VND)</label><input name="amount" type="number" step="1" required placeholder="100000 hoặc -50000"></div>
+        <div class="formrow"><label>Lý do điều chỉnh</label><input name="note" maxlength="160" required placeholder="Ví dụ: tặng khuyến mãi / hỗ trợ khách hàng"></div>
+        <div class="dialog-actions"><button type="reset" class="btn ghost">Xóa nội dung</button><button class="btn" type="submit">Xác nhận cộng / trừ tiền</button></div>
+      </form>
+    </div>
+    <div class="notice">Bảo mật: khách hàng không thể xem danh sách này hoặc tự gọi quyền cộng tiền. Máy chủ kiểm tra quyền admin trước khi trả dữ liệu hay thay đổi số dư.</div>
+    <div class="dialog-actions"><button class="btn secondary" onclick="closeModal()">Đóng quản trị</button></div>`;
+  modalEl.classList.add('show');
+  await loadAdminCustomers('');
+}
+
+function searchAdminCustomers(e){
+  if(e)e.preventDefault();
+  const q=byId('adminCustomerSearch')?.value||'';
+  return loadAdminCustomers(q);
+}
+
+async function loadAdminCustomers(search=''){
+  if(!user||!isAdmin){toast('Không có quyền quản trị.');return;}
+  const listEl=byId('adminCustomerList'),summaryEl=byId('adminCustomerSummary');
+  if(!listEl||!summaryEl){toast('Không tìm thấy vùng danh sách khách hàng.');return;}
+  listEl.innerHTML='<div class="panelbox">Đang tải khách hàng...</div>';
+  summaryEl.textContent='Đang truy vấn Supabase...';
+  try{
+    const {data,error}=await supabaseClient.rpc('admin_list_customers',{p_search:String(search||'').trim()});
+    if(error)throw error;
+    const customers=data||[];
+    const money=value=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(value||0));
+    summaryEl.textContent='Tìm thấy '+customers.length+' tài khoản khách hàng.';
+    if(!customers.length){listEl.innerHTML='<div class="panelbox">Không tìm thấy khách hàng phù hợp.</div>';return;}
+    listEl.innerHTML=customers.map((c,i)=>`<div class="panelbox" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center">
+      <div><b>${esc(c.username||'Khách hàng')}</b><div class="notice">${esc(c.email||'Không có email')}</div>
+      <div class="notice">Số dư: <b>${esc(money(c.balance))}</b> · Tổng nạp SePay: <b>${esc(money(c.total_deposit))}</b></div>
+      <div class="notice">Tạo tài khoản: ${c.created_at?esc(new Date(c.created_at).toLocaleString('vi-VN')):'—'}</div></div>
+      <button type="button" class="btn secondary" data-admin-customer-index="${i}">Chọn khách</button>
+    </div>`).join('');
+    listEl.querySelectorAll('[data-admin-customer-index]').forEach(btn=>btn.addEventListener('click',()=>{
+      const c=customers[Number(btn.getAttribute('data-admin-customer-index'))];
+      const emailInput=byId('adminAdjustEmail');
+      if(emailInput&&c?.email){emailInput.value=c.email;emailInput.focus();toast('Đã chọn khách hàng '+c.email);}
+    }));
+  }catch(err){
+    summaryEl.textContent='Không tải được danh sách khách hàng.';
+    listEl.innerHTML=`<div class="panelbox">Lỗi: ${esc(err?.message||'Lỗi chưa xác định')}<p class="notice">Bạn cần chạy file SQL admin-customers bổ sung một lần trong Supabase SQL Editor.</p></div>`;
+  }
 }
 async function adminAdjustWallet(e){
   e.preventDefault();
@@ -376,6 +428,7 @@ async function adminAdjustWallet(e){
     const bal=data?.new_balance;
     toast('Đã điều chỉnh ví. Số dư mới: '+new Intl.NumberFormat('vi-VN').format(Number(bal||0))+'đ');
     form.reset();
+    await loadAdminCustomers(byId('adminCustomerSearch')?.value||'');
   }catch(err){toast('Không thể điều chỉnh: '+(err?.message||'Lỗi chưa xác định'));}
   finally{if(button){button.disabled=false;button.textContent='Xác nhận điều chỉnh';}}
 }
