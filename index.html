@@ -254,13 +254,38 @@ function copyTransferCode(){
 function showTopupQr(e){
   e.preventDefault();
   const amount=Number(new FormData(e.target).get('amount'));
-  if(!Number.isSafeInteger(amount)||amount<10000||amount>100000000){toast('Số tiền nạp phải từ 10.000đ đến 100.000.000đ.');return;}
+  if(!Number.isSafeInteger(amount)||amount<10000||amount>100000000){
+    toast('Số tiền nạp phải từ 10.000đ đến 100.000.000đ.');
+    return;
+  }
   const content=getTransferCode();
-  const params=new URLSearchParams({amount:String(amount),addInfo:content,accountName:MB_ACCOUNT_NAME});
+  const params=new URLSearchParams({
+    amount:String(amount),
+    addInfo:content,
+    accountName:MB_ACCOUNT_NAME
+  });
   const qrUrl=`https://img.vietqr.io/image/MB-${MB_ACCOUNT_NUMBER}-compact2.svg?${params.toString()}`;
   const result=document.getElementById('qrResult');
   result.classList.remove('hidden');
-  result.innerHTML=`<div class="qr-wrap"><img src="${qrUrl}" alt="Mã QR chuyển khoản MB Bank" onerror="this.outerHTML='<div class=\'panelbox\'>Không tải được mã QR. Kiểm tra kết nối Internet và thử lại.</div>'"><div><b>Quét mã bằng ứng dụng ngân hàng</b><p class="notice">Số tiền: <b>${new Intl.NumberFormat('vi-VN').format(amount)}đ</b></p><p class="notice">Nội dung: <b>${esc(content)}</b></p><p class="notice">Người nhận: ${MB_ACCOUNT_NAME} · MB Bank · ${MB_ACCOUNT_NUMBER}</p><button type="button" class="btn secondary" onclick="copyTransferCode()">Sao chép nội dung</button></div></div><p class="notice" style="margin-top:12px">Sau khi chuyển, giữ lại biên lai. Giao dịch sẽ chưa xuất hiện trong ví tự động cho tới khi SePay webhook hoạt động.</p>`;
+  result.innerHTML=`
+    <div class="qr-wrap">
+      <img id="mbQrImage" src="${qrUrl}" alt="Mã QR chuyển khoản MB Bank">
+      <div>
+        <b>Quét mã bằng ứng dụng ngân hàng</b>
+        <p class="notice">Số tiền: <b>${new Intl.NumberFormat('vi-VN').format(amount)}đ</b></p>
+        <p class="notice">Nội dung: <b>${esc(content)}</b></p>
+        <p class="notice">Người nhận: ${MB_ACCOUNT_NAME} · MB Bank · ${MB_ACCOUNT_NUMBER}</p>
+        <button type="button" class="btn secondary" onclick="copyTransferCode()">Sao chép nội dung</button>
+      </div>
+    </div>
+    <p class="notice" style="margin-top:12px">Sau khi chuyển, giữ lại biên lai. Giao dịch sẽ chưa xuất hiện trong ví tự động cho tới khi SePay webhook hoạt động.</p>`;
+  const qrImage=document.getElementById('mbQrImage');
+  qrImage.addEventListener('error',()=>{
+    const message=document.createElement('div');
+    message.className='panelbox';
+    message.textContent='Không tải được mã QR. Hãy kiểm tra kết nối Internet hoặc thử lại sau.';
+    qrImage.replaceWith(message);
+  },{once:true});
 }
 
 async function openAdminPanel(){
