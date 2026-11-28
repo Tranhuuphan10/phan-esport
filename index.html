@@ -346,36 +346,52 @@ async function checkTopupStatus(showMessage=true){
 
 async function openAdminPanel(){
   if(!user){openModal('login');return;}
-  await refreshAdminStatus();
-  if(!isAdmin){toast('Tài khoản này chưa được cấp quyền quản trị.');return;}
   const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');
-  if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu khung quản trị trong trang. Hãy tải lại website.');return;}
+  if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Không tìm thấy hộp thoại quản trị. Hãy cập nhật đúng file index.html mới nhất.');return;}
+
+  // Mở hộp thoại ngay để người dùng thấy phản hồi, không chờ truy vấn quyền admin.
   titleEl.textContent='Trung tâm quản trị PHAN ESPORT';
-  descEl.textContent='Xem khách hàng, kiểm tra số dư và cộng/trừ tiền có ghi nhật ký.';
-  bodyEl.innerHTML=`
-    <div class="panelbox"><b>Danh sách khách hàng</b>
-      <p class="notice">Hiển thị danh sách tài khoản khách hàng. Dùng ô tìm kiếm để tra cứu theo email hoặc tên.</p>
-      <form id="adminSearchForm" class="action-row" onsubmit="searchAdminCustomers(event)">
-        <input id="adminCustomerSearch" type="search" placeholder="Tìm email hoặc tên khách hàng" style="flex:1;min-width:190px">
-        <button class="btn secondary" type="submit">Tìm kiếm</button>
-        <button class="btn ghost" type="button" onclick="loadAdminCustomers('')">Tải tất cả</button>
-      </form>
-      <div id="adminCustomerSummary" class="notice" style="margin:10px 0">Đang tải danh sách...</div>
-      <div id="adminCustomerList"></div>
-    </div>
-    <div class="panelbox"><b>Cộng tiền / trừ tiền thủ công</b>
-      <p class="notice">Chỉ admin dùng được. Số dương để cộng tiền khuyến mãi/hỗ trợ; số âm để trừ. Mỗi lần điều chỉnh đều ghi nhật ký và không được tính là tiền nạp SePay.</p>
-      <form id="adminAdjustForm" onsubmit="adminAdjustWallet(event)">
-        <div class="formrow"><label>Email khách hàng</label><input id="adminAdjustEmail" name="email" type="email" required placeholder="Chọn khách ở danh sách hoặc nhập email"></div>
-        <div class="formrow"><label>Số tiền điều chỉnh (VND)</label><input name="amount" type="number" step="1" required placeholder="100000 hoặc -50000"></div>
-        <div class="formrow"><label>Lý do điều chỉnh</label><input name="note" maxlength="160" required placeholder="Ví dụ: tặng khuyến mãi / hỗ trợ khách hàng"></div>
-        <div class="dialog-actions"><button type="reset" class="btn ghost">Xóa nội dung</button><button class="btn" type="submit">Xác nhận cộng / trừ tiền</button></div>
-      </form>
-    </div>
-    <div class="notice">Bảo mật: khách hàng không thể xem danh sách này hoặc tự gọi quyền cộng tiền. Máy chủ kiểm tra quyền admin trước khi trả dữ liệu hay thay đổi số dư.</div>
-    <div class="dialog-actions"><button class="btn secondary" onclick="closeModal()">Đóng quản trị</button></div>`;
+  descEl.textContent='Đang kiểm tra quyền quản trị...';
+  bodyEl.innerHTML='<div class="panelbox">Đang kết nối Supabase và xác minh quyền quản trị...</div>';
   modalEl.classList.add('show');
-  await loadAdminCustomers('');
+
+  try{
+    await refreshAdminStatus();
+    if(!isAdmin){
+      descEl.textContent='Tài khoản chưa được xác nhận quyền quản trị.';
+      bodyEl.innerHTML='<div class="panelbox">Không thể mở trang quản trị bằng tài khoản hiện tại.<p class="notice">Hãy kiểm tra tài khoản có nằm trong bảng public.admin_users và đăng xuất rồi đăng nhập lại.</p></div><div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>';
+      toast('Tài khoản này chưa được cấp quyền quản trị hoặc không đọc được quyền admin.');
+      return;
+    }
+
+    descEl.textContent='Xem khách hàng, kiểm tra số dư và cộng/trừ tiền có ghi nhật ký.';
+    bodyEl.innerHTML=`
+      <div class="panelbox"><b>Danh sách khách hàng</b>
+        <p class="notice">Hiển thị danh sách tài khoản khách hàng. Dùng ô tìm kiếm để tra cứu theo email hoặc tên.</p>
+        <form id="adminSearchForm" class="action-row" onsubmit="searchAdminCustomers(event)">
+          <input id="adminCustomerSearch" type="search" placeholder="Tìm email hoặc tên khách hàng" style="flex:1;min-width:190px">
+          <button class="btn secondary" type="submit">Tìm kiếm</button>
+          <button class="btn ghost" type="button" onclick="loadAdminCustomers('')">Tải tất cả</button>
+        </form>
+        <div id="adminCustomerSummary" class="notice" style="margin:10px 0">Đang tải danh sách...</div>
+        <div id="adminCustomerList"></div>
+      </div>
+      <div class="panelbox"><b>Cộng tiền / trừ tiền thủ công</b>
+        <p class="notice">Số dương để cộng tiền khuyến mãi/hỗ trợ; số âm để trừ. Mỗi thao tác đều ghi nhật ký và không được tính là tiền nạp SePay.</p>
+        <form id="adminAdjustForm" onsubmit="adminAdjustWallet(event)">
+          <div class="formrow"><label>Email khách hàng</label><input id="adminAdjustEmail" name="email" type="email" required placeholder="Chọn khách ở danh sách hoặc nhập email"></div>
+          <div class="formrow"><label>Số tiền điều chỉnh (VND)</label><input name="amount" type="number" step="1" required placeholder="100000 hoặc -50000"></div>
+          <div class="formrow"><label>Lý do điều chỉnh</label><input name="note" maxlength="160" required placeholder="Ví dụ: tặng khuyến mãi / hỗ trợ khách hàng"></div>
+          <div class="dialog-actions"><button type="reset" class="btn ghost">Xóa nội dung</button><button class="btn" type="submit">Xác nhận cộng / trừ tiền</button></div>
+        </form>
+      </div>
+      <div class="notice">Bảo mật: chỉ admin đã được cấp quyền mới xem danh sách hoặc điều chỉnh ví. Khách không thể tự cộng tiền.</div>
+      <div class="dialog-actions"><button class="btn secondary" onclick="closeModal()">Đóng quản trị</button></div>`;
+    await loadAdminCustomers('');
+  }catch(err){
+    descEl.textContent='Không mở được trang quản trị.';
+    bodyEl.innerHTML=`<div class="panelbox">Lỗi khi mở quản trị: ${esc(err?.message||'Lỗi chưa xác định')}<p class="notice">Chụp ảnh thông báo này gửi để kiểm tra tiếp.</p></div><div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`;
+  }
 }
 
 function searchAdminCustomers(e){
