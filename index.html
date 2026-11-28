@@ -36,8 +36,10 @@ let orders=JSON.parse(localStorage.getItem('pe_orders')||'[]'),user=null,filter=
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){document.getElementById('services').innerHTML=data.filter(x=>filter==='all'||x.cat===filter).map(x=>`<article class="service"><span class="tag">${x.tag}</span><h3>${x.name}</h3><p>${x.desc}</p><div class="bottom"><div class="price">${x.price}<small>${x.unit}</small></div><button class="order" onclick="order(${x.id})">Đặt dịch vụ ↗</button></div></article>`).join('')}
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});render();
-function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}function openModal(type,svc){let title='',desc='',body='';if(type==='login'||type==='register'){title=type==='login'?'Đăng nhập':'Tạo tài khoản';desc=type==='login'?'Đăng nhập bằng email và mật khẩu của bạn.':'Tạo tài khoản khách hàng PHAN ESPORT.';body=`<form onsubmit="auth(event,'${type}')">${type==='register'?`<div class="formrow"><label>Tên hiển thị</label><input name="name" required maxlength="40" placeholder="Tên của bạn"></div>`:''}<div class="formrow"><label>Email</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="formrow"><label>Mật khẩu</label><input name="password" type="password" required minlength="6" autocomplete="${type==='login'?'current-password':'new-password'}" placeholder="Ít nhất 6 ký tự"></div><div class="notice">Mật khẩu này dùng riêng cho tài khoản PHAN ESPORT, không phải mật khẩu Facebook.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">${title}</button></div></form>`}else if(type==='order'){title='Đặt dịch vụ';desc=svc.name+' · '+svc.price;body=`<form onsubmit="submitOrder(event,${svc.id})"><div class="formrow"><label>Link trang cá nhân / bài viết / kênh</label><input name="link" required placeholder="Dán liên kết công khai"></div><div class="formrow"><label>Số lượng hoặc ngân sách dự kiến</label><input name="amount" required placeholder="Ví dụ: 500 lượt hoặc 1.000.000đ"></div><div class="formrow"><label>Ghi chú</label><input name="note" placeholder="Thông tin bổ sung (không bắt buộc)"></div><div class="notice">Không gửi mật khẩu, mã OTP hoặc mã khôi phục. Đơn sẽ được lưu ở trạng thái chờ trong bản demo.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}else if(type==='orders'){title='Đơn hàng của tôi';desc='Các yêu cầu được lưu trên trình duyệt hiện tại.';body=orders.length?orders.map(o=>`<div class="panelbox"><b>#${o.id} · ${esc(o.name)}</b><div class="notice">${esc(o.date)} · ${esc(o.amount)} · Trạng thái: ${esc(o.status)}</div></div>`).join(''):'<div class="panelbox">Bạn chưa có đơn hàng nào.</div>';body+=`<div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`}else if(type==='support'){title='Yêu cầu tư vấn';desc='Để lại thông tin liên hệ và nội dung cần hỗ trợ.';body=`<form onsubmit="support(event)"><div class="formrow"><label>Họ tên</label><input name="name" required></div><div class="formrow"><label>Số điện thoại / Zalo</label><input name="contact" required></div><div class="formrow"><label>Nội dung</label><input name="message" required placeholder="Bạn cần tư vấn dịch vụ nào?"></div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}document.getElementById('modalTitle').textContent=title;document.getElementById('modalDesc').textContent=desc;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}function order(id){if(!user){openModal('login');toast('Vui lòng đăng nhập để gửi yêu cầu đặt dịch vụ.');return}openModal('order',data.find(x=>x.id===id))}
+function byId(id){return document.getElementById(id)}
+function setHidden(id,hidden){const node=byId(id);if(node?.classList)node.classList.toggle('hidden',!!hidden)}
+function toast(s){const t=byId('toast');if(!t){console.warn(s);return}t.textContent=String(s);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}function openModal(type,svc){let title='',desc='',body='';if(type==='login'||type==='register'){title=type==='login'?'Đăng nhập':'Tạo tài khoản';desc=type==='login'?'Đăng nhập bằng email và mật khẩu của bạn.':'Tạo tài khoản khách hàng PHAN ESPORT.';body=`<form onsubmit="auth(event,'${type}')">${type==='register'?`<div class="formrow"><label>Tên hiển thị</label><input name="name" required maxlength="40" placeholder="Tên của bạn"></div>`:''}<div class="formrow"><label>Email</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="formrow"><label>Mật khẩu</label><input name="password" type="password" required minlength="6" autocomplete="${type==='login'?'current-password':'new-password'}" placeholder="Ít nhất 6 ký tự"></div><div class="notice">Mật khẩu này dùng riêng cho tài khoản PHAN ESPORT, không phải mật khẩu Facebook.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">${title}</button></div></form>`}else if(type==='order'){title='Đặt dịch vụ';desc=svc.name+' · '+svc.price;body=`<form onsubmit="submitOrder(event,${svc.id})"><div class="formrow"><label>Link trang cá nhân / bài viết / kênh</label><input name="link" required placeholder="Dán liên kết công khai"></div><div class="formrow"><label>Số lượng hoặc ngân sách dự kiến</label><input name="amount" required placeholder="Ví dụ: 500 lượt hoặc 1.000.000đ"></div><div class="formrow"><label>Ghi chú</label><input name="note" placeholder="Thông tin bổ sung (không bắt buộc)"></div><div class="notice">Không gửi mật khẩu, mã OTP hoặc mã khôi phục. Đơn sẽ được lưu ở trạng thái chờ trong bản demo.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}else if(type==='orders'){title='Đơn hàng của tôi';desc='Các yêu cầu được lưu trên trình duyệt hiện tại.';body=orders.length?orders.map(o=>`<div class="panelbox"><b>#${o.id} · ${esc(o.name)}</b><div class="notice">${esc(o.date)} · ${esc(o.amount)} · Trạng thái: ${esc(o.status)}</div></div>`).join(''):'<div class="panelbox">Bạn chưa có đơn hàng nào.</div>';body+=`<div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`}else if(type==='support'){title='Yêu cầu tư vấn';desc='Để lại thông tin liên hệ và nội dung cần hỗ trợ.';body=`<form onsubmit="support(event)"><div class="formrow"><label>Họ tên</label><input name="name" required></div><div class="formrow"><label>Số điện thoại / Zalo</label><input name="contact" required></div><div class="formrow"><label>Nội dung</label><input name="message" required placeholder="Bạn cần tư vấn dịch vụ nào?"></div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu thành phần hộp thoại trong index.html. Hãy thay toàn bộ file bằng bản mới.');return}titleEl.textContent=title;descEl.textContent=desc;bodyEl.innerHTML=body;modalEl.classList.add('show')}
+function closeModal(){const modalEl=byId('modal');if(modalEl)modalEl.classList.remove('show')}function order(id){if(!user){openModal('login');toast('Vui lòng đăng nhập để gửi yêu cầu đặt dịch vụ.');return}openModal('order',data.find(x=>x.id===id))}
 async function auth(e,type){
   e.preventDefault();
   const form=e.target, f=new FormData(form), email=String(f.get('email')||'').trim(), password=String(f.get('password')||'');
@@ -97,7 +99,7 @@ async function openAccount(){
   document.getElementById('modalTitle').textContent=title;
   document.getElementById('modalDesc').textContent='Thông tin tài khoản và số dư ví của bạn.';
   document.getElementById('modalBody').innerHTML='<div class="panelbox">Đang tải thông tin tài khoản...</div>';
-  document.getElementById('modal').classList.add('show');
+  const modalEl=byId('modal');if(modalEl)modalEl.classList.add('show');
   try{
     const currentUser=user;
     const [profileResult,walletResult,transactionsResult]=await Promise.all([
@@ -152,18 +154,16 @@ function authErrorMessage(err){
 }
 function updateAccountUI(){
   const loggedIn=!!user;
-  document.getElementById('loginBtn').classList.toggle('hidden',loggedIn);
-  document.getElementById('registerBtn').classList.toggle('hidden',loggedIn);
-  document.getElementById('logoutBtn').classList.toggle('hidden',!loggedIn);
-  document.getElementById('accountBtn').classList.toggle('hidden',!loggedIn);
-  document.getElementById('adminBtn').classList.toggle('hidden',!loggedIn||!isAdmin);
-  document.getElementById('passwordBtn').classList.toggle('hidden',!loggedIn);
-  document.getElementById('topupBtn').classList.toggle('hidden',!loggedIn);
-  const heroTopup=document.getElementById('heroTopupBtn');
-  if(heroTopup) heroTopup.classList.toggle('hidden',!loggedIn);
-  const label=document.getElementById('accountLabel');
-  label.textContent=loggedIn?'Xin chào, '+(user.user_metadata?.username||user.email):'';
-  label.classList.toggle('hidden',!loggedIn);
+  setHidden('loginBtn',loggedIn);
+  setHidden('registerBtn',loggedIn);
+  setHidden('logoutBtn',!loggedIn);
+  setHidden('accountBtn',!loggedIn);
+  setHidden('adminBtn',!loggedIn||!isAdmin);
+  setHidden('passwordBtn',!loggedIn);
+  setHidden('topupBtn',!loggedIn);
+  setHidden('heroTopupBtn',!loggedIn);
+  const label=byId('accountLabel');
+  if(label){label.textContent=loggedIn?'Xin chào, '+(user.user_metadata?.username||user.email):'';setHidden('accountLabel',!loggedIn)}
 }
 async function refreshAdminStatus(){
   isAdmin=false;
@@ -186,7 +186,7 @@ function openPasswordChange(){
       <div class="notice">Không dùng lại mật khẩu cũ. Hãy đặt mật khẩu mạnh và không gửi mật khẩu mới cho bất kỳ ai.</div>
       <div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Đổi mật khẩu</button></div>
     </form>`;
-  document.getElementById('modal').classList.add('show');
+  const modalEl=byId('modal');if(modalEl)modalEl.classList.add('show');
 }
 async function changePassword(e){
   e.preventDefault();
@@ -225,76 +225,133 @@ async function initAuth(){
   });
 }
 initAuth();
-// VietQR Quick Link: QR chỉ tạo lệnh chuyển khoản; chưa tự cộng tiền cho tới khi bật webhook SePay.
+// Nạp tiền: tạo yêu cầu ở Supabase, hiển thị VietQR, chỉ báo thành công khi webhook SePay cập nhật trạng thái.
 const MB_ACCOUNT_NUMBER='5512042009';
 const MB_ACCOUNT_NAME='TRAN HUU PHAN';
-function getTransferCode(){
-  const shortId=String(user?.id||'').replace(/-/g,'').slice(0,8).toUpperCase();
-  return 'PHAN'+shortId;
-}
+let activeTopupRequest=null;
+let topupPollTimer=null;
+
 function openTopup(){
   if(!user){openModal('login');return;}
-  document.getElementById('modalTitle').textContent='Nạp tiền vào ví';
-  document.getElementById('modalDesc').textContent='Quét mã QR MB Bank và chuyển khoản đúng nội dung.';
-  document.getElementById('modalBody').innerHTML=`
-    <form onsubmit="showTopupQr(event)">
+  const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');
+  if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu hộp thoại trên trang. Hãy thay toàn bộ index.html bằng file cập nhật mới.');return;}
+  if(topupPollTimer){clearTimeout(topupPollTimer);topupPollTimer=null;}
+  activeTopupRequest=null;
+  titleEl.textContent='Nạp tiền vào ví';
+  descEl.textContent='Bước 1: nhập số tiền. Bước 2: quét QR và chuyển khoản.';
+  bodyEl.innerHTML=`
+    <form onsubmit="createTopupRequest(event)">
       <div class="formrow"><label>Số tiền muốn nạp (VND)</label><input name="amount" type="number" min="10000" max="100000000" step="1000" required placeholder="Ví dụ: 100000" value="100000"></div>
       <div class="panelbox"><div class="notice">NGÂN HÀNG NHẬN</div><b>MB Bank</b><div class="notice" style="margin-top:8px">SỐ TÀI KHOẢN</div><b>${MB_ACCOUNT_NUMBER}</b><div class="notice" style="margin-top:8px">CHỦ TÀI KHOẢN</div><b>${MB_ACCOUNT_NAME}</b></div>
-      <div class="formrow"><label>Nội dung chuyển khoản bắt buộc</label><div class="action-row"><input id="transferContent" readonly value="${getTransferCode()}" style="flex:1;min-width:170px"><button type="button" class="btn secondary" onclick="copyTransferCode()">Sao chép</button></div></div>
-      <div class="dialog-actions"><button class="btn">Tạo mã QR</button></div>
-    </form>
-    <div id="qrResult" class="panelbox hidden"></div>
-    <div class="notice" style="margin-top:10px">Lưu ý: Đây là mã QR chuyển khoản. Website chưa tự động xác nhận tiền vào ví cho đến khi webhook SePay được cấu hình và kiểm thử. Không chuyển khoản nếu tên người nhận trên ứng dụng ngân hàng không khớp.</div>`;
+      <div class="notice">Mỗi lần nạp sẽ có mã chuyển khoản riêng. Chỉ chuyển đúng số tiền và nội dung trên mã QR.</div>
+      <div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn" type="submit">Tiếp tục tạo mã QR</button></div>
+    </form>`;
+  modalEl.classList.add('show');
 }
-function copyTransferCode(){
-  const input=document.getElementById('transferContent');
-  if(!input)return;
-  input.select();document.execCommand('copy');toast('Đã sao chép nội dung chuyển khoản.');
-}
-function showTopupQr(e){
+
+async function createTopupRequest(e){
   e.preventDefault();
-  const amount=Number(new FormData(e.target).get('amount'));
-  if(!Number.isSafeInteger(amount)||amount<10000||amount>100000000){
-    toast('Số tiền nạp phải từ 10.000đ đến 100.000.000đ.');
-    return;
+  if(!user){toast('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.');return;}
+  const form=e.target;
+  const amount=Number(new FormData(form).get('amount'));
+  if(!Number.isSafeInteger(amount)||amount<10000||amount>100000000){toast('Số tiền nạp phải từ 10.000đ đến 100.000.000đ.');return;}
+  const button=form.querySelector('button[type="submit"]');
+  if(button){button.disabled=true;button.textContent='Đang tạo yêu cầu...';}
+  try{
+    const {data,error}=await supabaseClient.rpc('create_topup_request',{p_amount:amount});
+    if(error)throw error;
+    if(!data?.id||!data?.transfer_code)throw new Error('Supabase chưa trả về mã nạp tiền. Hãy chạy SQL thiết lập nạp tiền trước.');
+    activeTopupRequest=data;
+    renderTopupTransfer(data);
+    startTopupPolling(data.id);
+  }catch(err){
+    toast('Không tạo được yêu cầu nạp: '+(err?.message||'Lỗi chưa xác định'));
+    if(button){button.disabled=false;button.textContent='Tiếp tục tạo mã QR';}
   }
-  const content=getTransferCode();
-  const params=new URLSearchParams({
-    amount:String(amount),
-    addInfo:content,
-    accountName:MB_ACCOUNT_NAME
-  });
-  const qrUrl=`https://img.vietqr.io/image/MB-${MB_ACCOUNT_NUMBER}-compact2.svg?${params.toString()}`;
-  const result=document.getElementById('qrResult');
-  result.classList.remove('hidden');
-  result.innerHTML=`
-    <div class="qr-wrap">
+}
+
+function copyTransferCode(){
+  const input=byId('transferContent');
+  if(!input)return;
+  input.focus();input.select();
+  try{document.execCommand('copy');toast('Đã sao chép nội dung chuyển khoản.');}
+  catch(_){toast('Hãy bôi đen và sao chép nội dung chuyển khoản.');}
+}
+
+function renderTopupTransfer(request){
+  const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody');
+  if(!titleEl||!descEl||!bodyEl){toast('Không tìm thấy khung nạp tiền. Hãy tải lại trang.');return;}
+  const amount=Number(request.amount);
+  const content=String(request.transfer_code);
+  const money=new Intl.NumberFormat('vi-VN').format(amount)+'đ';
+  const params=new URLSearchParams({amount:String(amount),addInfo:content,accountName:MB_ACCOUNT_NAME});
+  const qrUrl=`https://img.vietqr.io/image/MB-${MB_ACCOUNT_NUMBER}-compact2.png?${params.toString()}`;
+  titleEl.textContent='Bước 2: Chuyển khoản ngân hàng';
+  descEl.textContent='Quét mã QR bằng ứng dụng MB Bank hoặc ứng dụng ngân hàng của bạn.';
+  bodyEl.innerHTML=`
+    <div class="panelbox"><div class="qr-wrap">
       <img id="mbQrImage" src="${qrUrl}" alt="Mã QR chuyển khoản MB Bank">
       <div>
-        <b>Quét mã bằng ứng dụng ngân hàng</b>
-        <p class="notice">Số tiền: <b>${new Intl.NumberFormat('vi-VN').format(amount)}đ</b></p>
-        <p class="notice">Nội dung: <b>${esc(content)}</b></p>
-        <p class="notice">Người nhận: ${MB_ACCOUNT_NAME} · MB Bank · ${MB_ACCOUNT_NUMBER}</p>
-        <button type="button" class="btn secondary" onclick="copyTransferCode()">Sao chép nội dung</button>
+        <div class="notice">SỐ TIỀN CHUYỂN</div><b style="font-size:22px;color:#7fb2ff">${money}</b>
+        <div class="notice" style="margin-top:10px">NGÂN HÀNG</div><b>MB Bank</b>
+        <div class="notice" style="margin-top:10px">SỐ TÀI KHOẢN</div><b>${MB_ACCOUNT_NUMBER}</b>
+        <div class="notice" style="margin-top:10px">CHỦ TÀI KHOẢN</div><b>${MB_ACCOUNT_NAME}</b>
+        <div class="notice" style="margin-top:10px">NỘI DUNG BẮT BUỘC</div>
+        <div class="action-row"><input id="transferContent" readonly value="${esc(content)}" style="flex:1;min-width:140px"><button type="button" class="btn secondary" onclick="copyTransferCode()">Sao chép</button></div>
       </div>
-    </div>
-    <p class="notice" style="margin-top:12px">Sau khi chuyển, giữ lại biên lai. Giao dịch sẽ chưa xuất hiện trong ví tự động cho tới khi SePay webhook hoạt động.</p>`;
-  const qrImage=document.getElementById('mbQrImage');
-  qrImage.addEventListener('error',()=>{
-    const message=document.createElement('div');
-    message.className='panelbox';
-    message.textContent='Không tải được mã QR. Hãy kiểm tra kết nối Internet hoặc thử lại sau.';
-    qrImage.replaceWith(message);
-  },{once:true});
+    </div></div>
+    <div id="topupStatus" class="panelbox"><b>Đang chờ thanh toán</b><p class="notice">Sau khi bạn chuyển khoản đúng số tiền và nội dung, SePay sẽ gửi xác nhận về website. Trang này tự kiểm tra trạng thái.</p></div>
+    <div class="dialog-actions"><button type="button" class="btn secondary" onclick="checkTopupStatus(true)">Tôi đã chuyển khoản – kiểm tra</button><button type="button" class="btn ghost" onclick="closeModal()">Đóng</button></div>
+    <p class="notice">Không bấm xác nhận trong ngân hàng khi chưa kiểm tra tên người nhận. Website chỉ báo thành công sau khi nhận được xác nhận giao dịch từ SePay.</p>`;
+  const qrImage=byId('mbQrImage');
+  if(qrImage)qrImage.addEventListener('error',()=>{const box=document.createElement('div');box.className='panelbox';box.textContent='Không tải được QR. Bạn vẫn có thể chuyển khoản thủ công đúng số tiền và nội dung ở bên cạnh.';qrImage.replaceWith(box);},{once:true});
+}
+
+function startTopupPolling(requestId){
+  if(topupPollTimer)clearTimeout(topupPollTimer);
+  let attempts=0;
+  const poll=async()=>{
+    if(!activeTopupRequest||activeTopupRequest.id!==requestId)return;
+    attempts++;
+    await checkTopupStatus(false);
+    if(attempts<120 && activeTopupRequest?.id===requestId){
+      topupPollTimer=setTimeout(poll,5000);
+    }
+  };
+  topupPollTimer=setTimeout(poll,5000);
+}
+
+async function checkTopupStatus(showMessage=true){
+  if(!activeTopupRequest?.id){if(showMessage)toast('Chưa có yêu cầu nạp tiền để kiểm tra.');return;}
+  const statusEl=byId('topupStatus');
+  if(statusEl)statusEl.innerHTML='<b>Đang kiểm tra giao dịch...</b><p class="notice">Đang đối chiếu thông báo từ ngân hàng.</p>';
+  try{
+    const {data,error}=await supabaseClient.from('topup_requests').select('status,confirmed_at,amount,transfer_code').eq('id',activeTopupRequest.id).single();
+    if(error)throw error;
+    if(data.status==='success'){
+      if(topupPollTimer){clearTimeout(topupPollTimer);topupPollTimer=null;}
+      if(statusEl)statusEl.innerHTML='<div style="font-size:22px;font-weight:850;color:#53d69b">✓ NẠP TIỀN THÀNH CÔNG</div><p class="notice">Ngân hàng đã xác nhận. '+new Intl.NumberFormat('vi-VN').format(Number(data.amount))+'đ đã được cộng vào ví của bạn.</p>';
+      if(showMessage)toast('Nạp tiền thành công! Tiền đã được cộng vào ví.');
+      return true;
+    }
+    if(statusEl)statusEl.innerHTML='<b style="color:#e7bd68">ĐANG CHỜ XÁC NHẬN</b><p class="notice">Chưa nhận được thông báo tiền vào từ SePay. Nếu bạn vừa chuyển khoản, vui lòng chờ trong giây lát và kiểm tra lại.</p>';
+    if(showMessage)toast('Giao dịch vẫn đang chờ xác nhận. Chưa cộng tiền vào ví.');
+    return false;
+  }catch(err){
+    if(statusEl)statusEl.innerHTML='<b>Chưa kiểm tra được giao dịch</b><p class="notice">'+esc(err?.message||'Lỗi chưa xác định')+'</p>';
+    if(showMessage)toast('Lỗi kiểm tra thanh toán: '+(err?.message||'Lỗi chưa xác định'));
+    return false;
+  }
 }
 
 async function openAdminPanel(){
   if(!user){openModal('login');return;}
   await refreshAdminStatus();
   if(!isAdmin){toast('Tài khoản này chưa được cấp quyền quản trị.');return;}
-  document.getElementById('modalTitle').textContent='Quản trị ví khách hàng';
-  document.getElementById('modalDesc').textContent='Chỉ admin đã được cấp quyền mới điều chỉnh được số dư.';
-  document.getElementById('modalBody').innerHTML=`
+  if(!byId('modalTitle')||!byId('modalDesc')||!byId('modalBody')){toast('Thiếu khung quản trị trong trang.');return;}
+  byId('modalTitle').textContent='Quản trị ví khách hàng';
+  byId('modalDesc').textContent='Chỉ admin đã được cấp quyền mới điều chỉnh được số dư.';
+  byId('modalBody').innerHTML=`
     <div class="panelbox"><b>Điều chỉnh số dư</b><p class="notice">Nhập email khách hàng. Số tiền dương để cộng, số âm để trừ. Mỗi lần điều chỉnh đều được ghi lịch sử.</p>
     <form onsubmit="adminAdjustWallet(event)">
       <div class="formrow"><label>Email khách hàng</label><input name="email" type="email" required placeholder="khach@example.com"></div>
