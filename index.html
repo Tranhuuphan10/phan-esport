@@ -8,9 +8,9 @@
 .admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qr-wrap{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center}.qr-wrap img{width:100%;background:#fff;border-radius:12px;padding:8px;min-height:180px;object-fit:contain}.action-row{display:flex;gap:10px;flex-wrap:wrap}@media(max-width:560px){.admin-form-grid,.qr-wrap{grid-template-columns:1fr}.qr-wrap img{max-width:220px;margin:auto}}
 </style></head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">PE</div><div>PHAN ESPORT<small>DỊCH VỤ MẠNG XÃ HỘI</small></div></div><nav class="links"><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#lien-he">Liên hệ</a><span id="accountLabel" class="notice hidden"></span><button id="loginBtn" class="btn secondary" onclick="openModal('login')">Đăng nhập</button><button id="registerBtn" class="btn" onclick="openModal('register')">Tạo tài khoản</button><button id="accountBtn" class="btn secondary hidden" onclick="openAccount()">Tài khoản của tôi</button><button id="adminBtn" class="btn hidden" onclick="openAdminPanel()">Quản trị</button><button id="passwordBtn" class="btn ghost hidden" onclick="openPasswordChange()">Đổi mật khẩu</button><button id="topupBtn" class="btn hidden" onclick="openTopup()">Nạp tiền</button><button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Đăng xuất</button></nav></div></header>
-<main><div class="wrap"><div class="panelbox" role="status" style="margin-top:18px"><b>Thông tin:</b> Có tài khoản, ví, cấp độ thành viên và mã QR chuyển khoản MB Bank. Tiền chỉ được cộng sau khi hệ thống xác minh giao dịch; webhook SePay và trang quản trị cần hoàn tất cấu hình bên dưới.</div><div class="hero"><div><div class="eyebrow">SOCIAL MEDIA SERVICE • PE MEDIA</div><h1>Phát triển thương hiệu.<br><span class="grad">Bứt phá mạng xã hội.</span></h1><p>Một nơi để quản lý dịch vụ mạng xã hội, đặt đơn thuận tiện và theo dõi tiến độ. Hỗ trợ quảng cáo, tăng tương tác và tư vấn tài khoản.</p><div class="actions"><a class="btn" href="#dich-vu" style="text-decoration:none">Khám phá dịch vụ ↗</a><button class="btn ghost" onclick="openModal('support')">Tư vấn dịch vụ</button><button id="heroTopupBtn" class="btn hidden" onclick="openTopup()">Nạp tiền vào ví</button></div><div class="trust"><span>✓ Minh bạch thông tin</span><span>✓ Theo dõi đơn hàng</span><span>✓ Hỗ trợ khách hàng</span></div></div><div class="preview"><div class="preview-head"><b>Trung tâm dịch vụ</b><span style="font-size:12px;color:#9eacc4"><i class="dot"></i>Giao diện demo</span></div><div class="metric"><div><small>Dịch vụ mẫu</small><strong>12+</strong></div><div><small>Quản lý đơn</small><strong>24/7</strong></div></div><div class="minirow"><div class="ico">f</div><div><b>Facebook & Meta</b><small>Quảng cáo · Tương tác · Hỗ trợ</small></div></div><div class="minirow"><div class="ico">▶</div><div><b>Nền tảng video</b><small>TikTok · YouTube · Reels</small></div></div><p class="notice">Bản demo giao diện — số liệu và giao dịch chưa kết nối hệ thống thật.</p></div></div>
-<section id="dich-vu"><div class="sectionhead"><div><div class="eyebrow">DANH MỤC DỊCH VỤ</div><h2>Chọn dịch vụ phù hợp</h2><p>Xem mô tả và gửi yêu cầu đặt dịch vụ trực tiếp.</p></div><button class="btn secondary" onclick="openModal('orders')">Đơn hàng của tôi</button></div><div class="filters" id="filters"><button class="filter active" data-cat="all">Tất cả</button><button class="filter" data-cat="Facebook">Facebook</button><button class="filter" data-cat="Ads">Quảng cáo</button><button class="filter" data-cat="Support">Hỗ trợ tài khoản</button><button class="filter" data-cat="Social">MXH khác</button></div><div class="grid" id="services"></div></section>
+<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">PE</div><div>PHAN ESPORT<small>DỊCH VỤ MẠNG XÃ HỘI</small></div></div><nav class="links"><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#lien-he">Liên hệ</a><span id="accountLabel" class="notice hidden"></span><button id="loginBtn" class="btn secondary" onclick="openModal('login')">Đăng nhập</button><button id="registerBtn" class="btn" onclick="openModal('register')">Tạo tài khoản</button><button id="accountBtn" class="btn secondary hidden" onclick="openAccount()">Tài khoản của tôi</button><button id="ordersBtn" class="btn secondary hidden" onclick="openMyServiceOrders()">Đơn đã mua</button><button id="adminBtn" class="btn hidden" onclick="openAdminPanel()">Quản trị</button><button id="passwordBtn" class="btn ghost hidden" onclick="openPasswordChange()">Đổi mật khẩu</button><button id="topupBtn" class="btn hidden" onclick="openTopup()">Nạp tiền</button><button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Đăng xuất</button></nav></div></header>
+<main><div class="wrap"><div class="panelbox" role="status" style="margin-top:18px"><b>PHAN ESPORT:</b> Khách chọn dịch vụ quảng cáo và tư vấn Facebook, TikTok, YouTube; gửi yêu cầu trực tuyến, nhận báo giá, thanh toán bằng ví và theo dõi trạng thái đơn. Không bán tương tác giả hoặc yêu cầu mật khẩu/OTP.</div><div class="hero"><div><div class="eyebrow">SOCIAL MEDIA SERVICE • PE MEDIA</div><h1>Phát triển thương hiệu.<br><span class="grad">Bứt phá mạng xã hội.</span></h1><p>Một nơi để quản lý dịch vụ mạng xã hội, đặt đơn thuận tiện và theo dõi tiến độ. Hỗ trợ quảng cáo chính thức, chiến lược nội dung và tư vấn tài khoản.</p><div class="actions"><a class="btn" href="#dich-vu" style="text-decoration:none">Khám phá dịch vụ ↗</a><button class="btn ghost" onclick="openModal('support')">Tư vấn dịch vụ</button><button id="heroTopupBtn" class="btn hidden" onclick="openTopup()">Nạp tiền vào ví</button></div><div class="trust"><span>✓ Minh bạch thông tin</span><span>✓ Theo dõi đơn hàng</span><span>✓ Hỗ trợ khách hàng</span></div></div><div class="preview"><div class="preview-head"><b>Trung tâm dịch vụ</b><span style="font-size:12px;color:#9eacc4"><i class="dot"></i>Giao diện demo</span></div><div class="metric"><div><small>Dịch vụ mẫu</small><strong>12+</strong></div><div><small>Quản lý đơn</small><strong>24/7</strong></div></div><div class="minirow"><div class="ico">f</div><div><b>Facebook & Meta</b><small>Quảng cáo · Tương tác · Hỗ trợ</small></div></div><div class="minirow"><div class="ico">▶</div><div><b>Nền tảng video</b><small>TikTok · YouTube · Reels</small></div></div><p class="notice">Bản demo giao diện — số liệu và giao dịch chưa kết nối hệ thống thật.</p></div></div>
+<section id="dich-vu"><div class="sectionhead"><div><div class="eyebrow">DANH MỤC DỊCH VỤ</div><h2>Chọn nền tảng và đặt dịch vụ</h2><p>Chọn gói, gửi thông tin chiến dịch hoặc kênh, nhận báo giá và thanh toán trong tài khoản.</p></div><button class="btn secondary" onclick="openMyServiceOrders()">Đơn đã mua</button></div><div class="filters" id="filters"><button class="filter active" data-cat="all">Tất cả</button><button class="filter" data-cat="Facebook">Facebook</button><button class="filter" data-cat="TikTok">TikTok</button><button class="filter" data-cat="YouTube">YouTube</button><button class="filter" data-cat="Hỗ trợ tài khoản">Hỗ trợ tài khoản</button><button class="filter" data-cat="Sáng tạo nội dung">Sáng tạo nội dung</button></div><div id="serviceCatalogStatus" class="notice" style="margin:12px 0">Đang tải danh mục dịch vụ...</div><div class="grid" id="services"></div><div class="panelbox" style="margin-top:18px"><b>Quy trình mua dịch vụ</b><p class="notice">1. Chọn dịch vụ và gửi yêu cầu. 2. Admin kiểm tra và gửi báo giá. 3. Bạn xem báo giá, bấm thanh toán để trừ ví. 4. Admin xử lý và cập nhật trạng thái đơn. Ngân sách quảng cáo của nền tảng (nếu có) được xác nhận riêng trong báo giá.</p></div></section>
 <section id="quy-trinh"><div class="sectionhead"><div><div class="eyebrow">ĐẶT DỊCH VỤ DỄ DÀNG</div><h2>Quy trình minh bạch</h2><p>Từ chọn dịch vụ đến theo dõi trạng thái — rõ ràng từng bước.</p></div></div><div class="info-grid"><div class="info"><div class="ico">01</div><h3>Chọn dịch vụ</h3><p>Xem phạm vi hỗ trợ, điều kiện và giá tham khảo trước khi gửi yêu cầu.</p></div><div class="info"><div class="ico">02</div><h3>Gửi thông tin</h3><p>Điền thông tin cần thiết. Không cung cấp mật khẩu hay mã xác thực Facebook.</p></div><div class="info"><div class="ico">03</div><h3>Theo dõi đơn</h3><p>Tra cứu đơn hàng trong khu vực khách hàng và liên hệ hỗ trợ khi cần.</p></div></div></section>
 <section id="lien-he"><div class="cta"><div><h2>Cần tư vấn trước khi đặt?</h2><p>Để lại yêu cầu, đội ngũ PHAN ESPORT sẽ hỗ trợ bạn chọn dịch vụ.</p></div><button class="btn" onclick="openModal('support')">Gửi yêu cầu tư vấn</button></div></section></div></main>
 <footer><div class="wrap foot"><div><b style="color:#eaf2ff">PHAN ESPORT — DỊCH VỤ MẠNG XÃ HỘI</b><div>Đăng nhập Supabase • Đơn hàng đang ở chế độ thử nghiệm</div></div><div>© 2026 PHAN ESPORT. Thông tin giá và dịch vụ cần được xác nhận trước khi triển khai.</div></div></footer>
@@ -22,24 +22,40 @@ const SUPABASE_URL = 'https://fbgvfcffnppuypbvpidq.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_Exu8-KTuIX62CYgdYrl99A_afBdUYzW';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-const data=[
-{id:1,cat:'Facebook',tag:'FACEBOOK',name:'Tăng Like bài viết',desc:'Tăng tương tác cho nội dung công khai; phạm vi và nguồn tương tác cần xác nhận.',price:'Từ 20.000đ',unit:'/ gói'},
-{id:2,cat:'Facebook',tag:'FACEBOOK',name:'Tăng Follow trang cá nhân',desc:'Hỗ trợ phát triển lượt theo dõi; không cam kết hiệu quả kinh doanh.',price:'Từ 30.000đ',unit:'/ gói'},
-{id:3,cat:'Facebook',tag:'FACEBOOK',name:'Tăng View video',desc:'Tư vấn gói lượt xem phù hợp với nội dung và mục tiêu chiến dịch.',price:'Từ 25.000đ',unit:'/ gói'},
-{id:4,cat:'Ads',tag:'META ADS',name:'Thiết lập Facebook Ads',desc:'Tư vấn mục tiêu, thiết lập chiến dịch và theo dõi chỉ số quảng cáo.',price:'Báo giá',unit:'theo yêu cầu'},
-{id:5,cat:'Ads',tag:'META ADS',name:'Tối ưu quảng cáo',desc:'Rà soát cấu trúc chiến dịch, ngân sách và đề xuất cải thiện hiệu quả.',price:'Báo giá',unit:'theo yêu cầu'},
-{id:6,cat:'Support',tag:'HỖ TRỢ FACEBOOK',name:'Tư vấn khôi phục tài khoản',desc:'Hướng dẫn quy trình kháng nghị chính chủ và chuẩn bị thông tin cần thiết.',price:'Báo giá',unit:'theo trường hợp'},
-{id:7,cat:'Support',tag:'HỖ TRỢ FACEBOOK',name:'Tư vấn tài khoản quảng cáo',desc:'Hỗ trợ tìm hiểu lỗi, chính sách và các bước gửi yêu cầu hỗ trợ chính thức.',price:'Báo giá',unit:'theo trường hợp'},
-{id:8,cat:'Social',tag:'TIKTOK',name:'Tăng Follow TikTok',desc:'Gói hỗ trợ tăng tương tác kênh; thông số và điều kiện sẽ được xác nhận.',price:'Từ 35.000đ',unit:'/ gói'},
-{id:9,cat:'Social',tag:'YOUTUBE',name:'Tư vấn phát triển YouTube',desc:'Tư vấn nội dung, tối ưu kênh và quảng bá video theo mục tiêu.',price:'Báo giá',unit:'theo yêu cầu'}];
-let orders=JSON.parse(localStorage.getItem('pe_orders')||'[]'),user=null,filter='all',isAdmin=false;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function render(){document.getElementById('services').innerHTML=data.filter(x=>filter==='all'||x.cat===filter).map(x=>`<article class="service"><span class="tag">${x.tag}</span><h3>${x.name}</h3><p>${x.desc}</p><div class="bottom"><div class="price">${x.price}<small>${x.unit}</small></div><button class="order" onclick="order(${x.id})">Đặt dịch vụ ↗</button></div></article>`).join('')}
-document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});render();
+let data=[];
+let user=null,filter='all',isAdmin=false,orders=[];
+const esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
 function byId(id){return document.getElementById(id)}
+function moneyVnd(value){return new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(value||0));}
+function statusLabel(s){return ({submitted:'Đã gửi yêu cầu',quoted:'Đã có báo giá',paid:'Đã thanh toán',processing:'Đang xử lý',completed:'Hoàn thành',rejected:'Bị từ chối',cancelled:'Đã hủy',refunded:'Đã hoàn tiền'})[s]||s||'Không rõ';}
+function render(){
+  const host=byId('services'); if(!host)return;
+  const rows=data.filter(x=>filter==='all'||x.category===filter);
+  if(!rows.length){host.innerHTML='<div class="panelbox">Chưa có dịch vụ trong danh mục này.</div>';return;}
+  host.innerHTML=rows.map(x=>`<article class="service"><span class="tag">${esc(x.category)}</span><h3>${esc(x.name)}</h3><p>${esc(x.description)}</p><div class="bottom"><div class="price">${esc(x.price_label||'Báo giá theo yêu cầu')}<small>Phí dịch vụ / báo giá</small></div><button class="order" type="button" data-service-slug="${esc(x.slug)}">Đặt dịch vụ ↗</button></div></article>`).join('');
+  host.querySelectorAll('[data-service-slug]').forEach(btn=>btn.addEventListener('click',()=>openServiceOrder(btn.getAttribute('data-service-slug'))));
+}
+async function loadServiceCatalog(){
+  const status=byId('serviceCatalogStatus');
+  if(status)status.textContent='Đang tải danh mục từ Supabase...';
+  try{
+    const {data:rows,error}=await supabaseClient.from('service_catalog').select('slug,category,name,description,price_label,unit_price,is_active').eq('is_active',true).order('category').order('name');
+    if(error)throw error;
+    data=rows||[];render();
+    if(status)status.textContent=data.length?`Có ${data.length} dịch vụ đang mở bán. Chọn dịch vụ để gửi yêu cầu.`:'Chưa có dịch vụ đang hoạt động.';
+  }catch(err){
+    if(status)status.textContent='Chưa tải được danh mục. Hãy chạy SQL thiết lập đơn hàng trước. Chi tiết: '+(err?.message||'Lỗi chưa xác định');
+    const host=byId('services');if(host)host.innerHTML='<div class="panelbox">Danh mục dịch vụ chưa được thiết lập trong Supabase.</div>';
+  }
+}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render();
+}));
+loadServiceCatalog();
+function order(slug){return openServiceOrder(slug);}
 function setHidden(id,hidden){const node=byId(id);if(node?.classList)node.classList.toggle('hidden',!!hidden)}
-function toast(s){const t=byId('toast');if(!t){console.warn(s);return}t.textContent=String(s);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}function openModal(type,svc){let title='',desc='',body='';if(type==='login'||type==='register'){title=type==='login'?'Đăng nhập':'Tạo tài khoản';desc=type==='login'?'Đăng nhập bằng email và mật khẩu của bạn.':'Tạo tài khoản khách hàng PHAN ESPORT.';body=`<form onsubmit="auth(event,'${type}')">${type==='register'?`<div class="formrow"><label>Tên hiển thị</label><input name="name" required maxlength="40" placeholder="Tên của bạn"></div>`:''}<div class="formrow"><label>Email</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="formrow"><label>Mật khẩu</label><input name="password" type="password" required minlength="6" autocomplete="${type==='login'?'current-password':'new-password'}" placeholder="Ít nhất 6 ký tự"></div><div class="notice">Mật khẩu này dùng riêng cho tài khoản PHAN ESPORT, không phải mật khẩu Facebook.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">${title}</button></div></form>`}else if(type==='order'){title='Đặt dịch vụ';desc=svc.name+' · '+svc.price;body=`<form onsubmit="submitOrder(event,${svc.id})"><div class="formrow"><label>Link trang cá nhân / bài viết / kênh</label><input name="link" required placeholder="Dán liên kết công khai"></div><div class="formrow"><label>Số lượng hoặc ngân sách dự kiến</label><input name="amount" required placeholder="Ví dụ: 500 lượt hoặc 1.000.000đ"></div><div class="formrow"><label>Ghi chú</label><input name="note" placeholder="Thông tin bổ sung (không bắt buộc)"></div><div class="notice">Không gửi mật khẩu, mã OTP hoặc mã khôi phục. Đơn sẽ được lưu ở trạng thái chờ trong bản demo.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}else if(type==='orders'){title='Đơn hàng của tôi';desc='Các yêu cầu được lưu trên trình duyệt hiện tại.';body=orders.length?orders.map(o=>`<div class="panelbox"><b>#${o.id} · ${esc(o.name)}</b><div class="notice">${esc(o.date)} · ${esc(o.amount)} · Trạng thái: ${esc(o.status)}</div></div>`).join(''):'<div class="panelbox">Bạn chưa có đơn hàng nào.</div>';body+=`<div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`}else if(type==='support'){title='Yêu cầu tư vấn';desc='Để lại thông tin liên hệ và nội dung cần hỗ trợ.';body=`<form onsubmit="support(event)"><div class="formrow"><label>Họ tên</label><input name="name" required></div><div class="formrow"><label>Số điện thoại / Zalo</label><input name="contact" required></div><div class="formrow"><label>Nội dung</label><input name="message" required placeholder="Bạn cần tư vấn dịch vụ nào?"></div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu thành phần hộp thoại trong index.html. Hãy thay toàn bộ file bằng bản mới.');return}titleEl.textContent=title;descEl.textContent=desc;bodyEl.innerHTML=body;modalEl.classList.add('show')}
-function closeModal(){const modalEl=byId('modal');if(modalEl)modalEl.classList.remove('show')}function order(id){if(!user){openModal('login');toast('Vui lòng đăng nhập để gửi yêu cầu đặt dịch vụ.');return}openModal('order',data.find(x=>x.id===id))}
+function toast(s){const t=byId('toast');if(!t){console.warn(s);return}t.textContent=String(s);t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200)}function openModal(type,svc){let title='',desc='',body='';if(type==='login'||type==='register'){title=type==='login'?'Đăng nhập':'Tạo tài khoản';desc=type==='login'?'Đăng nhập bằng email và mật khẩu của bạn.':'Tạo tài khoản khách hàng PHAN ESPORT.';body=`<form onsubmit="auth(event,'${type}')">${type==='register'?`<div class="formrow"><label>Tên hiển thị</label><input name="name" required maxlength="40" placeholder="Tên của bạn"></div>`:''}<div class="formrow"><label>Email</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="formrow"><label>Mật khẩu</label><input name="password" type="password" required minlength="6" autocomplete="${type==='login'?'current-password':'new-password'}" placeholder="Ít nhất 6 ký tự"></div><div class="notice">Mật khẩu này dùng riêng cho tài khoản PHAN ESPORT, không phải mật khẩu Facebook.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">${title}</button></div></form>`}else if(type==='order'){title='Đặt dịch vụ';desc=svc.name+' · '+svc.price;body=`<form onsubmit="submitOrder(event,${svc.id})"><div class="formrow"><label>Link trang cá nhân / bài viết / kênh</label><input name="link" required placeholder="Dán liên kết công khai"></div><div class="formrow"><label>Số lượng hoặc ngân sách dự kiến</label><input name="amount" required placeholder="Ví dụ: 500 lượt hoặc 1.000.000đ"></div><div class="formrow"><label>Ghi chú</label><input name="note" placeholder="Thông tin bổ sung (không bắt buộc)"></div><div class="notice">Không gửi mật khẩu, mã OTP hoặc mã khôi phục. Đơn sẽ được lưu ở trạng thái chờ trong bản demo.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}else if(type==='orders'){title='Đơn đã mua';desc='Các yêu cầu được lưu trên trình duyệt hiện tại.';body=orders.length?orders.map(o=>`<div class="panelbox"><b>#${o.id} · ${esc(o.name)}</b><div class="notice">${esc(o.date)} · ${esc(o.amount)} · Trạng thái: ${esc(o.status)}</div></div>`).join(''):'<div class="panelbox">Bạn chưa có đơn hàng nào.</div>';body+=`<div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`}else if(type==='support'){title='Yêu cầu tư vấn';desc='Để lại thông tin liên hệ và nội dung cần hỗ trợ.';body=`<form onsubmit="support(event)"><div class="formrow"><label>Họ tên</label><input name="name" required></div><div class="formrow"><label>Số điện thoại / Zalo</label><input name="contact" required></div><div class="formrow"><label>Nội dung</label><input name="message" required placeholder="Bạn cần tư vấn dịch vụ nào?"></div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu thành phần hộp thoại trong index.html. Hãy thay toàn bộ file bằng bản mới.');return}titleEl.textContent=title;descEl.textContent=desc;bodyEl.innerHTML=body;modalEl.classList.add('show')}
+function closeModal(){const modalEl=byId('modal');if(modalEl)modalEl.classList.remove('show')}
 async function auth(e,type){
   e.preventDefault();
   const form=e.target, f=new FormData(form), email=String(f.get('email')||'').trim(), password=String(f.get('password')||'');
@@ -145,6 +161,102 @@ async function openAccount(){
     document.getElementById('modalBody').innerHTML=`<div class="panelbox">Không tải được dữ liệu tài khoản. Chi tiết: ${esc(err?.message||'Lỗi chưa xác định')}</div><div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`;
   }
 }
+async function openServiceOrder(slug){
+  if(!user){openModal('login');toast('Đăng nhập để đặt dịch vụ.');return;}
+  const service=data.find(x=>x.slug===slug);
+  if(!service){toast('Không tìm thấy dịch vụ. Hãy tải lại danh mục.');return;}
+  const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');
+  if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu khung đặt dịch vụ trong trang.');return;}
+  const fixedPrice=Number(service.unit_price)>0;
+  titleEl.textContent=(fixedPrice?'Mua dịch vụ: ':'Đặt dịch vụ: ')+service.name;
+  descEl.textContent=fixedPrice?'Giá đã niêm yết. Khi xác nhận mua, máy chủ kiểm tra số dư và trừ ví an toàn.':'Gửi yêu cầu để PHAN ESPORT kiểm tra và báo giá. Chưa trừ tiền ở bước này.';
+  bodyEl.innerHTML=`
+    <div class="panelbox"><b>${esc(service.name)}</b><p class="notice">${esc(service.description)}</p><div class="notice">${fixedPrice?'Đơn giá: <b>'+esc(moneyVnd(fixedPrice?service.unit_price:0))+'</b> / đơn vị': 'Giá: '+esc(service.price_label||'Nhận báo giá trước khi thanh toán')}</div></div>
+    <form onsubmit="submitServiceOrder(event,'${esc(service.slug)}')">
+      <div class="formrow"><label>Link trang / video / kênh / tài khoản quảng cáo (nếu có)</label><input name="target_url" type="url" placeholder="https://..." maxlength="1000"></div>
+      <div class="formrow"><label>Mục tiêu và yêu cầu cụ thể</label><textarea name="goal" required minlength="10" maxlength="1500" rows="4" style="width:100%;padding:12px;border-radius:10px;border:1px solid #31415e;background:#0b1220;color:white" placeholder="Mô tả mục tiêu chiến dịch, đối tượng, nội dung hoặc việc cần hỗ trợ..."></textarea></div>
+      <div class="admin-form-grid"><div class="formrow"><label>Số đơn vị cần mua</label><input name="quantity" type="number" min="1" max="100" step="1" value="1" required></div><div class="formrow"><label>Ngân sách quảng cáo dự kiến (VND, tùy chọn)</label><input name="budget" type="number" min="0" max="1000000000" step="1000" placeholder="Ví dụ: 1000000"></div></div>
+      <div class="formrow"><label>Thời gian mong muốn (tùy chọn)</label><input name="timeframe" maxlength="100" placeholder="Ví dụ: bắt đầu tuần này"></div>
+      <div class="formrow"><label>Ghi chú thêm (tùy chọn)</label><input name="note" maxlength="500" placeholder="Thông tin bổ sung"></div>
+      ${fixedPrice?`<div class="panelbox"><div class="notice">TẠM TÍNH</div><b id="serviceOrderTotal">${esc(moneyVnd(service.unit_price))}</b><div class="notice">Tổng tiền sẽ được máy chủ tính lại theo đơn giá đã lưu và số lượng.</div></div>`:''}
+      <div class="notice">Không nhập mật khẩu, mã OTP, cookie hoặc mã khôi phục mạng xã hội. Chỉ cung cấp đường dẫn công khai và thông tin chiến dịch.</div>
+      <div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn" type="submit">${fixedPrice?'Mua ngay – thanh toán bằng ví':'Gửi yêu cầu báo giá'}</button></div>
+    </form>`;
+  const quantityInput=bodyEl.querySelector('input[name="quantity"]');
+  const totalEl=byId('serviceOrderTotal');
+  if(fixedPrice&&quantityInput&&totalEl){quantityInput.addEventListener('input',()=>{const q=Math.max(1,Math.min(100,Number(quantityInput.value)||1));totalEl.textContent=moneyVnd(Number(service.unit_price)*q);});}
+  modalEl.classList.add('show');
+}
+async function submitServiceOrder(e,slug){
+  e.preventDefault();
+  if(!user){toast('Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại.');return;}
+  const service=data.find(x=>x.slug===slug);
+  if(!service){toast('Không tìm thấy dịch vụ.');return;}
+  const form=e.target,fd=new FormData(form);
+  const target=String(fd.get('target_url')||'').trim();
+  const goal=String(fd.get('goal')||'').trim();
+  const quantity=Number(fd.get('quantity')||1);
+  const budget=Number(fd.get('budget')||0);
+  const timeframe=String(fd.get('timeframe')||'').trim();
+  const note=String(fd.get('note')||'').trim();
+  if(goal.length<10){toast('Vui lòng mô tả yêu cầu tối thiểu 10 ký tự.');return;}
+  if(!Number.isInteger(quantity)||quantity<1||quantity>100){toast('Số đơn vị phải từ 1 đến 100.');return;}
+  if(budget<0||budget>1000000000){toast('Ngân sách dự kiến không hợp lệ.');return;}
+  const details=[target?'Đường dẫn: '+target:'','Mục tiêu: '+goal,budget?'Ngân sách quảng cáo dự kiến: '+moneyVnd(budget):'',timeframe?'Thời gian: '+timeframe:''].filter(Boolean).join('\n');
+  const button=form.querySelector('button[type="submit"]');
+  if(button){button.disabled=true;button.textContent='Đang xử lý...';}
+  try{
+    if(Number(service.unit_price)>0){
+      if(!window.confirm('Xác nhận mua '+quantity+' đơn vị với đơn giá '+moneyVnd(service.unit_price)+'? Tổng tiền sẽ được tính và trừ từ ví bởi Supabase.')){if(button){button.disabled=false;button.textContent='Mua ngay – thanh toán bằng ví';}return;}
+      const {data:result,error}=await supabaseClient.rpc('customer_buy_service',{p_service_slug:slug,p_request_details:details,p_quantity:quantity,p_customer_note:note||null});
+      if(error)throw error;
+      closeModal();toast('Đặt mua thành công. Mã đơn '+String(result?.order_id||'').slice(0,8)+'. Đã trừ '+moneyVnd(result?.total_amount)+' từ ví.');
+    }else{
+      const {data:result,error}=await supabaseClient.rpc('create_service_order',{p_service_slug:slug,p_request_details:details,p_quantity:quantity,p_customer_note:note||null});
+      if(error)throw error;
+      closeModal();toast('Đã gửi yêu cầu '+String(result?.order_id||'').slice(0,8)+'. Chưa trừ tiền; chờ Admin báo giá.');
+    }
+    await openMyServiceOrders();
+  }catch(err){
+    toast('Không tạo được đơn: '+(err?.message||'Lỗi chưa xác định'));
+    if(button){button.disabled=false;button.textContent=Number(service.unit_price)>0?'Mua ngay – thanh toán bằng ví':'Gửi yêu cầu báo giá';}
+  }
+}
+
+async function openMyServiceOrders(){
+  if(!user){openModal('login');toast('Đăng nhập để xem đơn đã mua.');return;}
+  const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');
+  if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Không tìm thấy khung đơn hàng.');return;}
+  titleEl.textContent='Đơn dịch vụ của tôi';descEl.textContent='Theo dõi yêu cầu, báo giá, thanh toán và tiến độ xử lý.';
+  bodyEl.innerHTML='<div class="panelbox">Đang tải đơn hàng...</div>';modalEl.classList.add('show');
+  try{
+    const {data:rows,error}=await supabaseClient.from('service_orders').select('id,service_name,request_details,quantity,customer_note,status,quoted_amount,paid_amount,admin_note,created_at,updated_at').eq('user_id',user.id).order('created_at',{ascending:false}).limit(50);
+    if(error)throw error;
+    if(!rows?.length){bodyEl.innerHTML='<div class="panelbox">Bạn chưa có đơn hàng nào. Hãy chọn dịch vụ để gửi yêu cầu.</div><div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>';return;}
+    bodyEl.innerHTML=rows.map(o=>{
+      const canPay=o.status==='quoted'&&Number(o.quoted_amount)>0;
+      return `<div class="panelbox"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(o.service_name)}</b><span class="notice">${esc(statusLabel(o.status))}</span></div>
+        <div class="notice">Mã đơn: ${esc(o.id)} · ${esc(new Date(o.created_at).toLocaleString('vi-VN'))}</div>
+        <p class="notice" style="white-space:pre-wrap">${esc(o.request_details||'')}</p>
+        <div class="notice">Số chiến dịch/nội dung: ${Number(o.quantity)||1}${o.quoted_amount?` · Báo giá: <b>${esc(moneyVnd(o.quoted_amount))}</b>`:''}${o.paid_amount?` · Đã thanh toán: <b>${esc(moneyVnd(o.paid_amount))}</b>`:''}</div>
+        ${o.admin_note?`<div class="notice">Ghi chú Admin: ${esc(o.admin_note)}</div>`:''}
+        ${canPay?`<div class="dialog-actions"><button class="btn" type="button" data-pay-order="${esc(o.id)}">Thanh toán ${esc(moneyVnd(o.quoted_amount))}</button></div>`:''}
+      </div>`;
+    }).join('')+'<div class="dialog-actions"><button class="btn secondary" onclick="openMyServiceOrders()">Làm mới</button><button class="btn" onclick="closeModal()">Đóng</button></div>';
+    bodyEl.querySelectorAll('[data-pay-order]').forEach(btn=>btn.addEventListener('click',()=>payServiceOrder(btn.getAttribute('data-pay-order'))));
+  }catch(err){bodyEl.innerHTML=`<div class="panelbox">Không tải được đơn hàng: ${esc(err?.message||'Lỗi chưa xác định')}<p class="notice">Kiểm tra đã chạy SQL hệ thống đơn hàng chưa.</p></div>`;}
+}
+async function payServiceOrder(orderId){
+  if(!user)return;
+  if(!window.confirm('Thanh toán báo giá cho đơn này bằng số dư ví?'))return;
+  try{
+    const {data,error}=await supabaseClient.rpc('customer_pay_service_order',{p_order_id:orderId});
+    if(error)throw error;
+    toast('Thanh toán thành công '+moneyVnd(data?.paid_amount)+'. Đơn đang chờ Admin xử lý.');
+    await openMyServiceOrders();
+  }catch(err){toast('Chưa thanh toán được: '+(err?.message||'Lỗi chưa xác định'));}
+}
+
 function authErrorMessage(err){
   const m=String(err?.message||'Có lỗi xảy ra.');
   if(m.toLowerCase().includes('invalid login credentials')) return 'Email hoặc mật khẩu không chính xác.';
@@ -158,6 +270,7 @@ function updateAccountUI(){
   setHidden('registerBtn',loggedIn);
   setHidden('logoutBtn',!loggedIn);
   setHidden('accountBtn',!loggedIn);
+  setHidden('ordersBtn',!loggedIn);
   setHidden('adminBtn',!loggedIn||!isAdmin);
   setHidden('passwordBtn',!loggedIn);
   setHidden('topupBtn',!loggedIn);
@@ -385,7 +498,9 @@ async function openAdminPanel(){
           <div class="dialog-actions"><button type="reset" class="btn ghost">Xóa nội dung</button><button class="btn" type="submit">Xác nhận cộng / trừ tiền</button></div>
         </form>
       </div>
-      <div class="notice">Bảo mật: chỉ admin đã được cấp quyền mới xem danh sách hoặc điều chỉnh ví. Khách không thể tự cộng tiền.</div>
+      <div class="panelbox"><b>Quản lý đơn dịch vụ</b><p class="notice">Xem yêu cầu mới, báo giá, chuyển trạng thái xử lý, hoàn thành hoặc hoàn tiền.</p><button class="btn" type="button" onclick="openAdminServiceOrders()">Mở quản lý đơn hàng</button></div>
+      <div class="panelbox"><b>Thiết lập giá bán</b><p class="notice">Đặt đơn giá cho dịch vụ có thể mua ngay. Để trống giá nếu muốn yêu cầu báo giá trước.</p><button class="btn secondary" type="button" onclick="openAdminServicePricing()">Quản lý giá dịch vụ</button></div>
+      <div class="notice">Bảo mật: chỉ admin đã được cấp quyền mới xem danh sách khách hàng, đơn hàng hoặc điều chỉnh ví.</div>
       <div class="dialog-actions"><button class="btn secondary" onclick="closeModal()">Đóng quản trị</button></div>`;
     await loadAdminCustomers('');
   }catch(err){
@@ -447,6 +562,94 @@ async function adminAdjustWallet(e){
     await loadAdminCustomers(byId('adminCustomerSearch')?.value||'');
   }catch(err){toast('Không thể điều chỉnh: '+(err?.message||'Lỗi chưa xác định'));}
   finally{if(button){button.disabled=false;button.textContent='Xác nhận điều chỉnh';}}
+}
+
+async function openAdminServicePricing(){
+  if(!user){openModal('login');return;}
+  await refreshAdminStatus();if(!isAdmin){toast('Không có quyền quản trị.');return;}
+  const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');
+  if(!titleEl||!descEl||!bodyEl||!modalEl)return;
+  titleEl.textContent='Thiết lập giá dịch vụ';descEl.textContent='Nhập giá cho một đơn vị. Để trống để chuyển dịch vụ về chế độ báo giá.';
+  bodyEl.innerHTML='<div class="panelbox">Đang tải danh mục...</div>';modalEl.classList.add('show');
+  try{
+    const {data:rows,error}=await supabaseClient.from('service_catalog').select('slug,category,name,unit_price,price_label').eq('is_active',true).order('category').order('name');
+    if(error)throw error;
+    bodyEl.innerHTML=(rows||[]).map(s=>`<div class="panelbox"><b>${esc(s.category)} · ${esc(s.name)}</b><div class="notice">Giá hiện tại: ${s.unit_price?esc(moneyVnd(s.unit_price))+' / đơn vị':'Báo giá theo yêu cầu'}</div><div class="action-row" style="margin-top:8px"><input type="number" min="1000" max="100000000" step="1000" placeholder="Nhập giá VND; để trống = báo giá" data-service-price="${esc(s.slug)}" value="${s.unit_price||''}" style="flex:1;min-width:150px"><button class="btn" type="button" data-save-service-price="${esc(s.slug)}">Lưu giá</button></div></div>`).join('')+'<div class="dialog-actions"><button class="btn" onclick="openAdminPanel()">Quay lại</button></div>';
+    bodyEl.querySelectorAll('[data-save-service-price]').forEach(b=>b.addEventListener('click',()=>saveAdminServicePrice(b.dataset.saveServicePrice)));
+  }catch(err){bodyEl.innerHTML=`<div class="panelbox">Không tải được giá dịch vụ: ${esc(err?.message||'Lỗi chưa xác định')}</div>`;}
+}
+async function saveAdminServicePrice(slug){
+  if(!user||!isAdmin){toast('Không có quyền Admin.');return;}
+  const input=byId('modalBody')?.querySelector(`[data-service-price="${CSS.escape(slug)}"]`);
+  if(!input)return;
+  const raw=input.value.trim();const price=raw===''?null:Number(raw);
+  if(price!==null&&(!Number.isSafeInteger(price)||price<1000||price>100000000)){toast('Giá phải từ 1.000đ đến 100.000.000đ hoặc để trống.');return;}
+  const label=price===null?'Nhận báo giá trước khi thanh toán':moneyVnd(price)+' / đơn vị';
+  try{
+    const {error}=await supabaseClient.rpc('admin_set_service_price',{p_service_slug:slug,p_unit_price:price,p_price_label:label});
+    if(error)throw error;
+    toast('Đã lưu giá dịch vụ.');await loadServiceCatalog();await openAdminServicePricing();
+  }catch(err){toast('Không lưu được giá: '+(err?.message||'Lỗi chưa xác định'));}
+}
+
+async function openAdminServiceOrders(){
+  if(!user){openModal('login');return;}
+  await refreshAdminStatus();
+  if(!isAdmin){toast('Tài khoản chưa có quyền Admin.');return;}
+  const titleEl=byId('modalTitle'),descEl=byId('modalDesc'),bodyEl=byId('modalBody'),modalEl=byId('modal');
+  if(!titleEl||!descEl||!bodyEl||!modalEl){toast('Thiếu khung quản lý đơn.');return;}
+  titleEl.textContent='Quản lý đơn dịch vụ';descEl.textContent='Chỉ Admin mới xem và cập nhật các đơn hàng.';
+  bodyEl.innerHTML=`<form class="action-row" onsubmit="loadAdminServiceOrders(event)"><input id="adminOrderSearch" type="search" placeholder="Tìm email, tên dịch vụ hoặc mã đơn" style="flex:1;min-width:160px"><select id="adminOrderStatus"><option value="">Tất cả trạng thái</option><option value="submitted">Đã gửi yêu cầu</option><option value="quoted">Đã báo giá</option><option value="paid">Đã thanh toán</option><option value="processing">Đang xử lý</option><option value="completed">Hoàn thành</option><option value="rejected">Từ chối</option><option value="refunded">Đã hoàn tiền</option></select><button class="btn secondary">Lọc</button></form><div id="adminOrderSummary" class="notice" style="margin:10px 0">Đang tải...</div><div id="adminOrderList"></div><div class="dialog-actions"><button class="btn secondary" onclick="openAdminPanel()">Quay lại quản trị</button><button class="btn" onclick="closeModal()">Đóng</button></div>`;
+  modalEl.classList.add('show');await loadAdminServiceOrders();
+}
+async function loadAdminServiceOrders(e){
+  if(e)e.preventDefault();
+  if(!user||!isAdmin){toast('Không có quyền quản trị.');return;}
+  const listEl=byId('adminOrderList'),summary=byId('adminOrderSummary');if(!listEl||!summary)return;
+  listEl.innerHTML='<div class="panelbox">Đang tải đơn hàng...</div>';
+  try{
+    const q=byId('adminOrderSearch')?.value||'';const s=byId('adminOrderStatus')?.value||null;
+    const {data:rows,error}=await supabaseClient.rpc('admin_list_service_orders',{p_status:s,p_search:q.trim()});
+    if(error)throw error;
+    const list=rows||[];summary.textContent='Tìm thấy '+list.length+' đơn hàng.';
+    if(!list.length){listEl.innerHTML='<div class="panelbox">Không có đơn phù hợp.</div>';return;}
+    listEl.innerHTML=list.map(o=>`<article class="panelbox"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(o.service_name)}</b><b class="notice">${esc(statusLabel(o.status))}</b></div>
+      <div class="notice">Mã: ${esc(o.order_id)} · Khách: ${esc(o.username||'Khách hàng')} (${esc(o.customer_email||'')})</div>
+      <p class="notice" style="white-space:pre-wrap">${esc(o.request_details||'')}</p>
+      <div class="notice">Số lượng: ${Number(o.quantity)||1} · Báo giá: ${o.quoted_amount?esc(moneyVnd(o.quoted_amount)):'Chưa báo giá'} · Đã thu: ${esc(moneyVnd(o.paid_amount))}</div>
+      ${o.customer_note?`<div class="notice">Ghi chú khách: ${esc(o.customer_note)}</div>`:''}${o.admin_note?`<div class="notice">Ghi chú Admin: ${esc(o.admin_note)}</div>`:''}
+      <div class="action-row" style="margin-top:10px">
+        ${(o.status==='submitted'||o.status==='quoted')?`<button class="btn" data-admin-quote="${esc(o.order_id)}">Báo giá</button><button class="btn ghost" data-admin-reject="${esc(o.order_id)}">Từ chối</button>`:''}
+        ${o.status==='paid'?`<button class="btn" data-admin-process="${esc(o.order_id)}">Bắt đầu xử lý</button>`:''}
+        ${o.status==='processing'?`<button class="btn" data-admin-complete="${esc(o.order_id)}">Đánh dấu hoàn thành</button><button class="btn ghost" data-admin-refund="${esc(o.order_id)}">Hoàn tiền</button>`:''}
+        ${o.status==='completed'?`<button class="btn ghost" data-admin-refund="${esc(o.order_id)}">Hoàn tiền</button>`:''}
+      </div></article>`).join('');
+    listEl.querySelectorAll('[data-admin-quote]').forEach(b=>b.addEventListener('click',()=>adminQuoteServiceOrder(b.dataset.adminQuote)));
+    listEl.querySelectorAll('[data-admin-reject]').forEach(b=>b.addEventListener('click',()=>adminSetServiceOrderStatus(b.dataset.adminReject,'rejected')));
+    listEl.querySelectorAll('[data-admin-process]').forEach(b=>b.addEventListener('click',()=>adminSetServiceOrderStatus(b.dataset.adminProcess,'processing')));
+    listEl.querySelectorAll('[data-admin-complete]').forEach(b=>b.addEventListener('click',()=>adminSetServiceOrderStatus(b.dataset.adminComplete,'completed')));
+    listEl.querySelectorAll('[data-admin-refund]').forEach(b=>b.addEventListener('click',()=>adminRefundServiceOrder(b.dataset.adminRefund)));
+  }catch(err){summary.textContent='Không tải được danh sách đơn.';listEl.innerHTML=`<div class="panelbox">Lỗi: ${esc(err?.message||'Lỗi chưa xác định')}<p class="notice">Bạn cần chạy SQL hệ thống đơn hàng (step 1) trong Supabase.</p></div>`;}
+}
+async function adminQuoteServiceOrder(orderId){
+  const priceText=window.prompt('Nhập báo giá bằng VND (ví dụ 150000):');if(priceText===null)return;
+  const price=Number(priceText);if(!Number.isSafeInteger(price)||price<1000){toast('Báo giá phải là số nguyên từ 1.000đ trở lên.');return;}
+  const note=window.prompt('Ghi chú báo giá (có thể để trống):')||'';
+  try{const {error}=await supabaseClient.rpc('admin_quote_service_order',{p_order_id:orderId,p_quote:price,p_admin_note:note});if(error)throw error;toast('Đã gửi báo giá cho khách.');await loadAdminServiceOrders();}
+  catch(err){toast('Không gửi được báo giá: '+(err?.message||'Lỗi chưa xác định'));}
+}
+async function adminSetServiceOrderStatus(orderId,status){
+  const label=status==='processing'?'bắt đầu xử lý':status==='completed'?'đánh dấu hoàn thành':'từ chối';
+  if(!window.confirm('Bạn muốn '+label+' đơn này?'))return;
+  const note=window.prompt('Ghi chú (có thể để trống):')||'';
+  try{const {error}=await supabaseClient.rpc('admin_set_service_order_status',{p_order_id:orderId,p_status:status,p_admin_note:note});if(error)throw error;toast('Đã cập nhật trạng thái đơn.');await loadAdminServiceOrders();}
+  catch(err){toast('Không cập nhật được đơn: '+(err?.message||'Lỗi chưa xác định'));}
+}
+async function adminRefundServiceOrder(orderId){
+  if(!window.confirm('Xác nhận hoàn lại tiền của đơn này vào ví khách hàng?'))return;
+  const note=window.prompt('Lý do hoàn tiền:')||'';
+  try{const {error}=await supabaseClient.rpc('admin_refund_service_order',{p_order_id:orderId,p_admin_note:note});if(error)throw error;toast('Đã hoàn tiền vào ví khách.');await loadAdminServiceOrders();}
+  catch(err){toast('Không hoàn được tiền: '+(err?.message||'Lỗi chưa xác định'));}
 }
 
 function submitOrder(e,id){e.preventDefault();let f=new FormData(e.target),svc=data.find(x=>x.id===id);orders.unshift({id:Date.now().toString().slice(-7),name:svc.name,link:f.get('link'),amount:f.get('amount'),note:f.get('note'),date:new Date().toLocaleString('vi-VN'),status:'Chờ xác nhận'});localStorage.setItem('pe_orders',JSON.stringify(orders));closeModal();toast('Đã lưu yêu cầu demo.');openModal('orders')}
