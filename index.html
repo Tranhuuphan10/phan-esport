@@ -7,8 +7,8 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:repeat(2,1fr)}.links{gap:12px}.links a:not(.btn){display:none}.info-grid{grid-template-columns:1fr}.sectionhead{align-items:start;flex-direction:column}}@media(max-width:560px){.wrap{padding:0 15px}.nav{height:66px}.brand{font-size:13px}.brand small{font-size:8px}.links .btn{padding:9px 11px}.hero h1{letter-spacing:-1px}.grid{grid-template-columns:1fr}.metric strong{font-size:22px}.cta{align-items:start;flex-direction:column}}
 </style></head>
 <body>
-<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">PE</div><div>PHAN ESPORT<small>DỊCH VỤ MẠNG XÃ HỘI</small></div></div><nav class="links"><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#lien-he">Liên hệ</a><span id="accountLabel" class="notice hidden"></span><button id="loginBtn" class="btn secondary" onclick="openModal('login')">Đăng nhập</button><button id="registerBtn" class="btn" onclick="openModal('register')">Tạo tài khoản</button><button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Đăng xuất</button></nav></div></header>
-<main><div class="wrap"><div class="panelbox" role="status" style="margin-top:18px"><b>Thông tin:</b> Đăng ký và đăng nhập đang kết nối Supabase. Đơn hàng vẫn là bản thử nghiệm, lưu trên trình duyệt; chưa có thanh toán trực tuyến.</div><div class="hero"><div><div class="eyebrow">SOCIAL MEDIA SERVICE • PE MEDIA</div><h1>Phát triển thương hiệu.<br><span class="grad">Bứt phá mạng xã hội.</span></h1><p>Một nơi để quản lý dịch vụ mạng xã hội, đặt đơn thuận tiện và theo dõi tiến độ. Hỗ trợ quảng cáo, tăng tương tác và tư vấn tài khoản.</p><div class="actions"><a class="btn" href="#dich-vu" style="text-decoration:none">Khám phá dịch vụ ↗</a><button class="btn ghost" onclick="openModal('support')">Tư vấn dịch vụ</button></div><div class="trust"><span>✓ Minh bạch thông tin</span><span>✓ Theo dõi đơn hàng</span><span>✓ Hỗ trợ khách hàng</span></div></div><div class="preview"><div class="preview-head"><b>Trung tâm dịch vụ</b><span style="font-size:12px;color:#9eacc4"><i class="dot"></i>Giao diện demo</span></div><div class="metric"><div><small>Dịch vụ mẫu</small><strong>12+</strong></div><div><small>Quản lý đơn</small><strong>24/7</strong></div></div><div class="minirow"><div class="ico">f</div><div><b>Facebook & Meta</b><small>Quảng cáo · Tương tác · Hỗ trợ</small></div></div><div class="minirow"><div class="ico">▶</div><div><b>Nền tảng video</b><small>TikTok · YouTube · Reels</small></div></div><p class="notice">Bản demo giao diện — số liệu và giao dịch chưa kết nối hệ thống thật.</p></div></div>
+<header class="top"><div class="wrap nav"><div class="brand"><div class="logo">PE</div><div>PHAN ESPORT<small>DỊCH VỤ MẠNG XÃ HỘI</small></div></div><nav class="links"><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#lien-he">Liên hệ</a><span id="accountLabel" class="notice hidden"></span><button id="loginBtn" class="btn secondary" onclick="openModal('login')">Đăng nhập</button><button id="registerBtn" class="btn" onclick="openModal('register')">Tạo tài khoản</button><button id="accountBtn" class="btn secondary hidden" onclick="openAccount()">Tài khoản của tôi</button><button id="logoutBtn" class="btn ghost hidden" onclick="logout()">Đăng xuất</button></nav></div></header>
+<main><div class="wrap"><div class="panelbox" role="status" style="margin-top:18px"><b>Thông tin:</b> Đăng ký, đăng nhập và xem số dư ví đang kết nối Supabase. Đơn hàng vẫn là bản thử nghiệm; nạp tiền trực tuyến chưa được bật.</div><div class="hero"><div><div class="eyebrow">SOCIAL MEDIA SERVICE • PE MEDIA</div><h1>Phát triển thương hiệu.<br><span class="grad">Bứt phá mạng xã hội.</span></h1><p>Một nơi để quản lý dịch vụ mạng xã hội, đặt đơn thuận tiện và theo dõi tiến độ. Hỗ trợ quảng cáo, tăng tương tác và tư vấn tài khoản.</p><div class="actions"><a class="btn" href="#dich-vu" style="text-decoration:none">Khám phá dịch vụ ↗</a><button class="btn ghost" onclick="openModal('support')">Tư vấn dịch vụ</button></div><div class="trust"><span>✓ Minh bạch thông tin</span><span>✓ Theo dõi đơn hàng</span><span>✓ Hỗ trợ khách hàng</span></div></div><div class="preview"><div class="preview-head"><b>Trung tâm dịch vụ</b><span style="font-size:12px;color:#9eacc4"><i class="dot"></i>Giao diện demo</span></div><div class="metric"><div><small>Dịch vụ mẫu</small><strong>12+</strong></div><div><small>Quản lý đơn</small><strong>24/7</strong></div></div><div class="minirow"><div class="ico">f</div><div><b>Facebook & Meta</b><small>Quảng cáo · Tương tác · Hỗ trợ</small></div></div><div class="minirow"><div class="ico">▶</div><div><b>Nền tảng video</b><small>TikTok · YouTube · Reels</small></div></div><p class="notice">Bản demo giao diện — số liệu và giao dịch chưa kết nối hệ thống thật.</p></div></div>
 <section id="dich-vu"><div class="sectionhead"><div><div class="eyebrow">DANH MỤC DỊCH VỤ</div><h2>Chọn dịch vụ phù hợp</h2><p>Xem mô tả và gửi yêu cầu đặt dịch vụ trực tiếp.</p></div><button class="btn secondary" onclick="openModal('orders')">Đơn hàng của tôi</button></div><div class="filters" id="filters"><button class="filter active" data-cat="all">Tất cả</button><button class="filter" data-cat="Facebook">Facebook</button><button class="filter" data-cat="Ads">Quảng cáo</button><button class="filter" data-cat="Support">Hỗ trợ tài khoản</button><button class="filter" data-cat="Social">MXH khác</button></div><div class="grid" id="services"></div></section>
 <section id="quy-trinh"><div class="sectionhead"><div><div class="eyebrow">ĐẶT DỊCH VỤ DỄ DÀNG</div><h2>Quy trình minh bạch</h2><p>Từ chọn dịch vụ đến theo dõi trạng thái — rõ ràng từng bước.</p></div></div><div class="info-grid"><div class="info"><div class="ico">01</div><h3>Chọn dịch vụ</h3><p>Xem phạm vi hỗ trợ, điều kiện và giá tham khảo trước khi gửi yêu cầu.</p></div><div class="info"><div class="ico">02</div><h3>Gửi thông tin</h3><p>Điền thông tin cần thiết. Không cung cấp mật khẩu hay mã xác thực Facebook.</p></div><div class="info"><div class="ico">03</div><h3>Theo dõi đơn</h3><p>Tra cứu đơn hàng trong khu vực khách hàng và liên hệ hỗ trợ khi cần.</p></div></div></section>
 <section id="lien-he"><div class="cta"><div><h2>Cần tư vấn trước khi đặt?</h2><p>Để lại yêu cầu, đội ngũ PHAN ESPORT sẽ hỗ trợ bạn chọn dịch vụ.</p></div><button class="btn" onclick="openModal('support')">Gửi yêu cầu tư vấn</button></div></section></div></main>
@@ -65,6 +65,38 @@ async function auth(e,type){
     if(submit){submit.disabled=false;submit.textContent=type==='login'?'Đăng nhập':'Tạo tài khoản';}
   }
 }
+async function openAccount(){
+  if(!user){openModal('login');return;}
+  const title='Tài khoản của tôi';
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalDesc').textContent='Thông tin tài khoản và số dư ví của bạn.';
+  document.getElementById('modalBody').innerHTML='<div class="panelbox">Đang tải thông tin tài khoản...</div>';
+  document.getElementById('modal').classList.add('show');
+  try{
+    const currentUser=user;
+    const [profileResult,walletResult,transactionsResult]=await Promise.all([
+      supabaseClient.from('profiles').select('username').eq('id',currentUser.id).maybeSingle(),
+      supabaseClient.from('wallets').select('balance').eq('user_id',currentUser.id).maybeSingle(),
+      supabaseClient.from('transactions').select('amount,type,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(10)
+    ]);
+    if(profileResult.error) throw profileResult.error;
+    if(walletResult.error) throw walletResult.error;
+    if(transactionsResult.error) throw transactionsResult.error;
+    const profile=profileResult.data;
+    const wallet=walletResult.data;
+    const username=profile?.username||currentUser.user_metadata?.username||'Khách hàng';
+    const money=value=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(value||0));
+    const history=transactionsResult.data||[];
+    const historyHtml=history.length?history.map(item=>`<div class="panelbox"><b>${esc(item.type||'Giao dịch')} · ${esc(money(item.amount))}</b><div class="notice">${esc(item.status||'')}${item.created_at?' · '+esc(new Date(item.created_at).toLocaleString('vi-VN')):''}</div></div>`).join(''):'<div class="panelbox">Bạn chưa có giao dịch nào.</div>';
+    document.getElementById('modalBody').innerHTML=`
+      <div class="panelbox"><div class="notice">TÊN TÀI KHOẢN</div><b>${esc(username)}</b><div class="notice" style="margin-top:8px">EMAIL</div><b>${esc(currentUser.email||'')}</b></div>
+      <div class="panelbox"><div class="notice">SỐ DƯ VÍ HIỆN TẠI</div><div style="font-size:28px;font-weight:850;color:#7fb2ff;margin-top:5px">${wallet?esc(money(wallet.balance)):'Chưa khởi tạo ví'}</div><div class="notice">Số dư được đọc trực tiếp từ tài khoản ví trong hệ thống.</div></div>
+      <h3 style="margin:18px 0 8px">Giao dịch gần đây</h3>${historyHtml}
+      <div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`;
+  }catch(err){
+    document.getElementById('modalBody').innerHTML=`<div class="panelbox">Không tải được dữ liệu tài khoản. Chi tiết: ${esc(err?.message||'Lỗi chưa xác định')}</div><div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`;
+  }
+}
 function authErrorMessage(err){
   const m=String(err?.message||'Có lỗi xảy ra.');
   if(m.toLowerCase().includes('invalid login credentials')) return 'Email hoặc mật khẩu không chính xác.';
@@ -77,6 +109,7 @@ function updateAccountUI(){
   document.getElementById('loginBtn').classList.toggle('hidden',loggedIn);
   document.getElementById('registerBtn').classList.toggle('hidden',loggedIn);
   document.getElementById('logoutBtn').classList.toggle('hidden',!loggedIn);
+  document.getElementById('accountBtn').classList.toggle('hidden',!loggedIn);
   const label=document.getElementById('accountLabel');
   label.textContent=loggedIn?'Xin chào, '+(user.user_metadata?.username||user.email):'';
   label.classList.toggle('hidden',!loggedIn);
