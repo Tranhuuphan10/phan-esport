@@ -36,7 +36,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function render(){document.getElementById('services').innerHTML=data.filter(x=>filter==='all'||x.cat===filter).map(x=>`<article class="service"><span class="tag">${x.tag}</span><h3>${x.name}</h3><p>${x.desc}</p><div class="bottom"><div class="price">${x.price}<small>${x.unit}</small></div><button class="order" onclick="order(${x.id})">Đặt dịch vụ ↗</button></div></article>`).join('')}
 document.querySelectorAll('.filter').forEach(b=>b.onclick=()=>{filter=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});render();
 function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}function openModal(type,svc){let title='',desc='',body='';if(type==='login'||type==='register'){title=type==='login'?'Đăng nhập':'Tạo tài khoản';desc=type==='login'?'Đăng nhập bằng email và mật khẩu của bạn.':'Tạo tài khoản khách hàng PHAN ESPORT.';body=`<form onsubmit="auth(event,'${type}')">${type==='register'?`<div class="formrow"><label>Tên hiển thị</label><input name="name" required maxlength="40" placeholder="Tên của bạn"></div>`:''}<div class="formrow"><label>Email</label><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="formrow"><label>Mật khẩu</label><input name="password" type="password" required minlength="6" autocomplete="${type==='login'?'current-password':'new-password'}" placeholder="Ít nhất 6 ký tự"></div><div class="notice">Mật khẩu này dùng riêng cho tài khoản PHAN ESPORT, không phải mật khẩu Facebook.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">${title}</button></div></form>`}else if(type==='order'){title='Đặt dịch vụ';desc=svc.name+' · '+svc.price;body=`<form onsubmit="submitOrder(event,${svc.id})"><div class="formrow"><label>Link trang cá nhân / bài viết / kênh</label><input name="link" required placeholder="Dán liên kết công khai"></div><div class="formrow"><label>Số lượng hoặc ngân sách dự kiến</label><input name="amount" required placeholder="Ví dụ: 500 lượt hoặc 1.000.000đ"></div><div class="formrow"><label>Ghi chú</label><input name="note" placeholder="Thông tin bổ sung (không bắt buộc)"></div><div class="notice">Không gửi mật khẩu, mã OTP hoặc mã khôi phục. Đơn sẽ được lưu ở trạng thái chờ trong bản demo.</div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}else if(type==='orders'){title='Đơn hàng của tôi';desc='Các yêu cầu được lưu trên trình duyệt hiện tại.';body=orders.length?orders.map(o=>`<div class="panelbox"><b>#${o.id} · ${esc(o.name)}</b><div class="notice">${esc(o.date)} · ${esc(o.amount)} · Trạng thái: ${esc(o.status)}</div></div>`).join(''):'<div class="panelbox">Bạn chưa có đơn hàng nào.</div>';body+=`<div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`}else if(type==='support'){title='Yêu cầu tư vấn';desc='Để lại thông tin liên hệ và nội dung cần hỗ trợ.';body=`<form onsubmit="support(event)"><div class="formrow"><label>Họ tên</label><input name="name" required></div><div class="formrow"><label>Số điện thoại / Zalo</label><input name="contact" required></div><div class="formrow"><label>Nội dung</label><input name="message" required placeholder="Bạn cần tư vấn dịch vụ nào?"></div><div class="dialog-actions"><button type="button" class="btn ghost" onclick="closeModal()">Hủy</button><button class="btn">Gửi yêu cầu</button></div></form>`}document.getElementById('modalTitle').textContent=title;document.getElementById('modalDesc').textContent=desc;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}function order(id){if(!user){openModal('login');toast('Đăng nhập demo để gửi yêu cầu đặt dịch vụ.');return}openModal('order',data.find(x=>x.id===id))}
+function closeModal(){document.getElementById('modal').classList.remove('show')}function order(id){if(!user){openModal('login');toast('Vui lòng đăng nhập để gửi yêu cầu đặt dịch vụ.');return}openModal('order',data.find(x=>x.id===id))}
 async function auth(e,type){
   e.preventDefault();
   const form=e.target, f=new FormData(form), email=String(f.get('email')||'').trim(), password=String(f.get('password')||'');
@@ -65,6 +65,31 @@ async function auth(e,type){
     if(submit){submit.disabled=false;submit.textContent=type==='login'?'Đăng nhập':'Tạo tài khoản';}
   }
 }
+function normalizeDbValue(value){
+  return String(value??'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function isSuccessfulDeposit(item){
+  const type=normalizeDbValue(item?.type);
+  const status=normalizeDbValue(item?.status);
+  const isDeposit=/(^| )(deposit|top ?up|recharge|nap|nap tien)( |$)/.test(type);
+  const isSuccess=['success','successful','completed','complete','paid','confirmed','thanh cong','hoan thanh'].includes(status);
+  return isDeposit&&isSuccess&&Number(item?.amount)>0;
+}
+function getMemberTier(total){
+  const all=[
+    {name:'Đồng',symbol:'🥉',min:0,max:500000},
+    {name:'Bạc',symbol:'🥈',min:500000,max:2000000},
+    {name:'Vàng',symbol:'🥇',min:2000000,max:5000000},
+    {name:'Kim Cương',symbol:'💎',min:5000000,max:10000000},
+    {name:'VIP',symbol:'👑',min:10000000,max:null}
+  ];
+  let current=all[0];
+  for(const tier of all){if(total>=tier.min) current=tier;}
+  const next=all[all.indexOf(current)+1]||null;
+  const progress=next?Math.max(0,Math.min(100,((total-current.min)/(next.min-current.min))*100)):100;
+  return {...current,next,progress:Math.round(progress),all};
+}
+
 async function openAccount(){
   if(!user){openModal('login');return;}
   const title='Tài khoản của tôi';
@@ -77,7 +102,9 @@ async function openAccount(){
     const [profileResult,walletResult,transactionsResult]=await Promise.all([
       supabaseClient.from('profiles').select('username').eq('id',currentUser.id).maybeSingle(),
       supabaseClient.from('wallets').select('balance').eq('user_id',currentUser.id).maybeSingle(),
-      supabaseClient.from('transactions').select('amount,type,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(10)
+      // Lấy các giao dịch của riêng người đang đăng nhập để tính tổng nạp tích lũy.
+      // RLS của bảng transactions vẫn giới hạn mỗi người chỉ đọc được giao dịch của mình.
+      supabaseClient.from('transactions').select('amount,type,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false})
     ]);
     if(profileResult.error) throw profileResult.error;
     if(walletResult.error) throw walletResult.error;
@@ -86,10 +113,28 @@ async function openAccount(){
     const wallet=walletResult.data;
     const username=profile?.username||currentUser.user_metadata?.username||'Khách hàng';
     const money=value=>new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(Number(value||0));
-    const history=transactionsResult.data||[];
+    const allTransactions=transactionsResult.data||[];
+    const successfulDepositTotal=allTransactions
+      .filter(isSuccessfulDeposit)
+      .reduce((sum,item)=>sum+Math.max(0,Number(item.amount)||0),0);
+    const tier=getMemberTier(successfulDepositTotal);
+    const history=allTransactions.slice(0,10);
     const historyHtml=history.length?history.map(item=>`<div class="panelbox"><b>${esc(item.type||'Giao dịch')} · ${esc(money(item.amount))}</b><div class="notice">${esc(item.status||'')}${item.created_at?' · '+esc(new Date(item.created_at).toLocaleString('vi-VN')):''}</div></div>`).join(''):'<div class="panelbox">Bạn chưa có giao dịch nào.</div>';
+    const nextTierText=tier.next
+      ? `Còn ${money(tier.next.min-successfulDepositTotal)} để lên hạng ${tier.next.name}.`
+      : 'Bạn đã đạt hạng VIP cao nhất.';
+    const tierListHtml=tier.all.map(item=>`<span style="display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:999px;border:1px solid ${item.name===tier.name?'#4388ff':'#263550'};background:${item.name===tier.name?'#203e6e':'#0d1525'};font-size:12px;white-space:nowrap">${item.symbol} ${item.name}</span>`).join(' ');
     document.getElementById('modalBody').innerHTML=`
       <div class="panelbox"><div class="notice">TÊN TÀI KHOẢN</div><b>${esc(username)}</b><div class="notice" style="margin-top:8px">EMAIL</div><b>${esc(currentUser.email||'')}</b></div>
+      <div class="panelbox"><div class="notice">CẤP ĐỘ THÀNH VIÊN</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:7px 0 12px">
+          <div style="font-size:25px;font-weight:850">${tier.symbol} ${tier.name}</div>
+          <div style="text-align:right"><div class="notice">TỔNG TIỀN NẠP THÀNH CÔNG</div><b style="font-size:18px;color:#7fb2ff">${esc(money(successfulDepositTotal))}</b></div>
+        </div>
+        <div style="height:10px;background:#263550;border-radius:999px;overflow:hidden"><div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${tier.progress}" style="height:100%;width:${tier.progress}%;background:linear-gradient(90deg,#4388ff,#58d5e8);border-radius:999px"></div></div>
+        <div class="notice" style="margin-top:8px">${esc(nextTierText)} Tổng tiền nạp tích lũy không giảm khi bạn sử dụng số dư ví.</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:12px">${tierListHtml}</div>
+      </div>
       <div class="panelbox"><div class="notice">SỐ DƯ VÍ HIỆN TẠI</div><div style="font-size:28px;font-weight:850;color:#7fb2ff;margin-top:5px">${wallet?esc(money(wallet.balance)):'Chưa khởi tạo ví'}</div><div class="notice">Số dư được đọc trực tiếp từ tài khoản ví trong hệ thống.</div></div>
       <h3 style="margin:18px 0 8px">Giao dịch gần đây</h3>${historyHtml}
       <div class="dialog-actions"><button class="btn" onclick="closeModal()">Đóng</button></div>`;
